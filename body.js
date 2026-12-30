@@ -44,27 +44,27 @@
   </g>`;
   const PARTS = {
     // da
-    mat: { n: 'Đôi mắt', e: '👀', t: 'Đôi mắt giúp con nhìn thấy mọi thứ xung quanh.' },
-    tai: { n: 'Đôi tai', e: '👂', t: 'Đôi tai giúp con nghe âm thanh, nghe mẹ hát.' },
-    mui: { n: 'Cái mũi', e: '👃', t: 'Cái mũi giúp con ngửi mùi thơm và hít thở.' },
-    mieng: { n: 'Cái miệng', e: '👄', t: 'Cái miệng để ăn, để nói và để cười thật tươi.' },
-    tay: { n: 'Đôi tay', e: '✋', t: 'Đôi tay giúp con cầm, nắm, vẽ tranh và ôm mẹ.' },
-    chan: { n: 'Đôi chân', e: '🦵', t: 'Đôi chân giúp con đứng, đi, chạy và nhảy.' },
-    da: { n: 'Làn da', e: '🙂', t: 'Làn da bọc khắp cơ thể, bảo vệ con như một chiếc áo.' },
+    mat: { n: L('Đôi mắt', 'Eyes'), e: '👀', t: L('Đôi mắt giúp con nhìn thấy mọi thứ xung quanh.', "Your eyes help you see everything around you.") },
+    tai: { n: L('Đôi tai', 'Ears'), e: '👂', t: L('Đôi tai giúp con nghe âm thanh, nghe mẹ hát.', "Your ears help you hear sounds, like Mommy singing.") },
+    mui: { n: L('Cái mũi', 'Nose'), e: '👃', t: L('Cái mũi giúp con ngửi mùi thơm và hít thở.', "Your nose helps you smell nice things and breathe.") },
+    mieng: { n: L('Cái miệng', 'Mouth'), e: '👄', t: L('Cái miệng để ăn, để nói và để cười thật tươi.', "Your mouth is for eating, talking and big smiles.") },
+    tay: { n: L('Đôi tay', 'Arms'), e: '✋', t: L('Đôi tay giúp con cầm, nắm, vẽ tranh và ôm mẹ.', "Your arms and hands help you hold, draw pictures and hug Mommy.") },
+    chan: { n: L('Đôi chân', 'Legs'), e: '🦵', t: L('Đôi chân giúp con đứng, đi, chạy và nhảy.', "Your legs help you stand, walk, run and jump.") },
+    da: { n: L('Làn da', 'Skin'), e: '🙂', t: L('Làn da bọc khắp cơ thể, bảo vệ con như một chiếc áo.', "Your skin covers your whole body and protects you, like a coat.") },
     // xương
-    so: { n: 'Hộp sọ', e: '💀', t: 'Hộp sọ cứng như cái mũ bảo hiểm, bảo vệ bộ não.' },
-    suon: { n: 'Xương sườn', e: '🦴', t: 'Xương sườn giống cái lồng, che chở tim và phổi.' },
-    song: { n: 'Xương sống', e: '🦴', t: 'Xương sống giúp con đứng thẳng, cúi xuống và xoay người.' },
-    chau: { n: 'Xương chậu', e: '🦴', t: 'Xương chậu giống cái chậu, đỡ lấy bụng và nối với chân.' },
-    xtay: { n: 'Xương tay', e: '💪', t: 'Xương tay giúp con giơ tay lên cao và cầm đồ vật.' },
-    xchan: { n: 'Xương chân', e: '🦵', t: 'Xương đùi là xương dài nhất, giúp con đứng và chạy.' },
+    so: { n: L('Hộp sọ', 'Skull'), e: '💀', t: L('Hộp sọ cứng như cái mũ bảo hiểm, bảo vệ bộ não.', "Your skull is hard like a helmet. It protects your brain.") },
+    suon: { n: L('Xương sườn', 'Ribs'), e: '🦴', t: L('Xương sườn giống cái lồng, che chở tim và phổi.', "Your ribs are like a cage. They keep your heart and lungs safe.") },
+    song: { n: L('Xương sống', 'Spine'), e: '🦴', t: L('Xương sống giúp con đứng thẳng, cúi xuống và xoay người.', "Your spine, or backbone, helps you stand tall, bend and twist.") },
+    chau: { n: L('Xương chậu', 'Hips'), e: '🦴', t: L('Xương chậu giống cái chậu, đỡ lấy bụng và nối với chân.', "Your hip bones hold up your tummy and join your legs.") },
+    xtay: { n: L('Xương tay', 'Arm bones'), e: '💪', t: L('Xương tay giúp con giơ tay lên cao và cầm đồ vật.', "Your arm bones help you reach up high and pick things up.") },
+    xchan: { n: L('Xương chân', 'Leg bones'), e: '🦵', t: L('Xương đùi là xương dài nhất, giúp con đứng và chạy.', "Your thigh bone is the longest bone. It helps you stand and run.") },
     // nội tạng
-    nao: { n: 'Bộ não', e: '🧠', t: 'Bộ não giúp con suy nghĩ, ghi nhớ và học bài. Não điều khiển cả cơ thể.' },
-    tim: { n: 'Trái tim', e: '❤️', t: 'Trái tim đập thình thịch, bơm máu đi khắp cơ thể.' },
-    phoi: { n: 'Hai lá phổi', e: '🫁', t: 'Hai lá phổi giúp con thở. Hít vào, thở ra!' },
-    daday: { n: 'Dạ dày', e: '🥣', t: 'Dạ dày như cái túi, bóp bóp cho thức ăn nhuyễn ra.' },
-    gan: { n: 'Lá gan', e: '🟤', t: 'Lá gan làm sạch máu, giống như một nhà máy lọc.' },
-    ruot: { n: 'Ruột', e: '🌀', t: 'Ruột dài ngoằn ngoèo, lấy chất bổ từ thức ăn để con lớn.' },
+    nao: { n: L('Bộ não', 'Brain'), e: '🧠', t: L('Bộ não giúp con suy nghĩ, ghi nhớ và học bài. Não điều khiển cả cơ thể.', "Your brain helps you think, remember and learn. It is the boss of your whole body.") },
+    tim: { n: L('Trái tim', 'Heart'), e: '❤️', t: L('Trái tim đập thình thịch, bơm máu đi khắp cơ thể.', "Your heart goes thump thump, pumping blood all around your body.") },
+    phoi: { n: L('Hai lá phổi', 'Lungs'), e: '🫁', t: L('Hai lá phổi giúp con thở. Hít vào, thở ra!', "Your two lungs help you breathe. Breathe in, breathe out!") },
+    daday: { n: L('Dạ dày', 'Stomach'), e: '🥣', t: L('Dạ dày như cái túi, bóp bóp cho thức ăn nhuyễn ra.', "Your stomach is like a bag. It squeezes and squishes food into mush.") },
+    gan: { n: L('Lá gan', 'Liver'), e: '🟤', t: L('Lá gan làm sạch máu, giống như một nhà máy lọc.', "Your liver cleans your blood, like a little cleaning factory.") },
+    ruot: { n: L('Ruột', 'Intestines'), e: '🌀', t: L('Ruột dài ngoằn ngoèo, lấy chất bổ từ thức ăn để con lớn.', "Your intestines are long and twisty. They take the good stuff from food to help you grow.") },
   };
   const BONE = '#fbf8ef', BONE_S = '#d9d2bf';
   const SKIN_L = `<g id="Lskin">
@@ -107,15 +107,15 @@
   };
 
   KP.module({
-    id: 'body', title: 'Cơ Thể Em', emoji: '🫀', col: 'coral', desc: 'Tim, phổi, xương và giác quan',
-    intro: 'Cơ thể của con thật kỳ diệu! Mình cùng xem bên trong có gì nhé.',
+    id: 'body', title: L('Cơ Thể Em', 'My Body'), emoji: '🫀', col: 'coral', desc: L('Tim, phổi, xương và giác quan', 'Heart, lungs, bones and senses'),
+    intro: L('Cơ thể của con thật kỳ diệu! Mình cùng xem bên trong có gì nhé.', 'Your body is amazing! Let\'s see what is inside.'),
     cover: `<rect width="300" height="200" fill="#ffe1dc"/><g transform="translate(-20 -2) scale(.34)">${BODY_SIL.replace('id="sil"', '')}${ORG_L.replace('id="Lorg" style="display:none"', '')}</g><g transform="translate(215 100) scale(.55)"><path d="${heartPath}" fill="#e63950"/>${cuteFace(1.3, -20)}</g>`,
     items: [
-      { id: 'inside', title: 'Bên trong cơ thể', emoji: '🦴', thumb: thumbs.inside, run: runInside },
-      { id: 'heart', title: 'Trái tim', emoji: '❤️', thumb: thumbs.heart, run: runHeart },
-      { id: 'food', title: 'Hành trình miếng ăn', emoji: '🍎', thumb: thumbs.food, run: runFood },
-      { id: 'senses', title: '5 Giác quan', emoji: '👀', thumb: thumbs.senses, run: runSenses },
-      { id: 'teeth', title: 'Đánh răng', emoji: '🪥', thumb: thumbs.teeth, run: runTeeth },
+      { id: 'inside', title: L('Bên trong cơ thể', 'Inside My Body'), emoji: '🦴', thumb: thumbs.inside, run: runInside },
+      { id: 'heart', title: L('Trái tim', 'My Heart'), emoji: '❤️', thumb: thumbs.heart, run: runHeart },
+      { id: 'food', title: L('Hành trình miếng ăn', 'Where Food Goes'), emoji: '🍎', thumb: thumbs.food, run: runFood },
+      { id: 'senses', title: L('5 Giác quan', '5 Senses'), emoji: '👀', thumb: thumbs.senses, run: runSenses },
+      { id: 'teeth', title: L('Đánh răng', 'Brush Teeth'), emoji: '🪥', thumb: thumbs.teeth, run: runTeeth },
     ],
   });
 
@@ -126,16 +126,16 @@
       + `<g id="tag" opacity="0"><rect x="680" y="230" width="290" height="110" rx="24" fill="#fff" stroke="#ff7a6b" stroke-width="4"/><text id="tagE" x="730" y="302" text-anchor="middle" font-size="50"></text><text id="tagT" x="775" y="300" font-size="32" font-weight="900" fill="#3a2d5f"></text></g>`
       + `<text x="60" y="80" font-size="26" font-weight="900" fill="#e0584a" id="cnt">⭐ 0/6</text>`;
     const s = K.svg(stage, h, '0 0 1000 640');
-    const ln = line(stage, '👆 Chạm vào một bộ phận nhé!');
-    const tb = el('div', 'toolbar'); tb.innerHTML = '<button class="chip on" data-l="skin">🙂 Da</button><button class="chip" data-l="bone">🦴 Xương</button><button class="chip" data-l="org">❤️ Nội tạng</button>'; stage.appendChild(tb);
-    const L = { skin: K.$('#Lskin', s), bone: K.$('#Lbone', s), org: K.$('#Lorg', s) }, sil = K.$('#sil', s);
+    const ln = line(stage, L('👆 Chạm vào một bộ phận nhé!', '👆 Tap a body part!'));
+    const tb = el('div', 'toolbar'); tb.innerHTML = `<button class="chip on" data-l="skin">🙂 ${L('Da', 'Skin')}</button><button class="chip" data-l="bone">🦴 ${L('Xương', 'Bones')}</button><button class="chip" data-l="org">❤️ ${L('Nội tạng', 'Organs')}</button>`; stage.appendChild(tb);
+    const LY = { skin: K.$('#Lskin', s), bone: K.$('#Lbone', s), org: K.$('#Lorg', s) }, sil = K.$('#sil', s);
     const seen = new Set(); let won = false;
     function layer(k, talk = true) {
-      Object.entries(L).forEach(([n, g]) => g.style.display = n === k ? '' : 'none');
+      Object.entries(LY).forEach(([n, g]) => g.style.display = n === k ? '' : 'none');
       sil.style.opacity = k === 'skin' ? 1 : 0.45;
       K.$$('.chip', tb).forEach(b => b.classList.toggle('on', b.dataset.l === k));
       K.$$('.hl', s).forEach(n => n.classList.remove('hl'));
-      if (talk) K.say({ skin: 'Đây là bên ngoài cơ thể. Chạm vào mắt, tai, tay, chân nhé!', bone: 'Bên trong có bộ xương cứng cáp. Chạm vào từng cái xương nhé!', org: 'Đây là các bộ phận bên trong, gọi là nội tạng. Chạm vào để nghe nhé!' }[k]);
+      if (talk) K.say({ skin: L('Đây là bên ngoài cơ thể. Chạm vào mắt, tai, tay, chân nhé!', 'This is the outside of the body. Tap the eyes, ears, arms and legs!'), bone: L('Bên trong có bộ xương cứng cáp. Chạm vào từng cái xương nhé!', 'Inside, we have strong bones. Tap each bone!'), org: L('Đây là các bộ phận bên trong, gọi là nội tạng. Chạm vào để nghe nhé!', 'These are the parts inside your body, called organs. Tap them to hear more!') }[k]);
     }
     K.$$('.chip', tb).forEach(b => K.tap(b, () => { K.sfx.tap(); layer(b.dataset.l); }));
     K.$$('[data-p]', s).forEach(g => K.tap(g, () => {
@@ -146,11 +146,11 @@
       ln.textContent = `${p.e} ${p.n}`;
       seen.add(g.dataset.p);
       K.$('#cnt', s).textContent = `⭐ ${Math.min(seen.size, 6)}/6`;
-      if (seen.size >= 6 && !won) { won = true; K.say(p.t, { onend: () => K.win('Bé biết nhiều về cơ thể quá!') }); }
+      if (seen.size >= 6 && !won) { won = true; K.say(p.t, { onend: () => K.win(L('Bé biết nhiều về cơ thể quá!', 'You know so much about your body!')) }); }
       else K.say(p.t);
     }));
     layer('skin', false);
-    K.say('Đây là cơ thể của bé. Con chạm vào từng bộ phận, rồi bấm Xương hoặc Nội tạng để nhìn vào bên trong nhé!');
+    K.say(L('Đây là cơ thể của bé. Con chạm vào từng bộ phận, rồi bấm Xương hoặc Nội tạng để nhìn vào bên trong nhé!', 'This is a body. Tap each part, then press Bones or Organs to look inside!'));
   }
 
   /* ================= 2. Trái tim ================= */
@@ -161,12 +161,12 @@
     const girlRun = () => `<g class="bd-jump">${ART.person({ x: 780, y: 540, s: 1.1, hair: 'pigtails', top: '#ff8fc0', style: 'dress', arms: 'up', mood: 'happy' })}</g>`;
     const h = `<rect width="1000" height="600" fill="#fff3ef"/>`
       + `<path d="${ringPath}" fill="none" stroke="#ffd0d4" stroke-width="22"/><g id="dots"></g>`
-      + `<text x="${HX}" y="${HY - CR - 24}" text-anchor="middle" font-size="20" font-weight="800" fill="#e0584a">máu đi khắp cơ thể</text>`
+      + `<text x="${HX}" y="${HY - CR - 24}" text-anchor="middle" font-size="20" font-weight="800" fill="#e0584a">${L('máu đi khắp cơ thể', 'blood goes all around the body')}</text>`
       + `<g id="heart" transform="translate(${HX} ${HY}) scale(1.55)"><g id="hb"><path d="${heartPath}" fill="#e63950" stroke="#b82a3e" stroke-width="5"/><path d="M-70 -50 Q-60 -80 -30 -84" stroke="#fff" stroke-width="8" fill="none" opacity=".5" stroke-linecap="round"/>${cuteFace(1.4, -22)}<circle cx="-42" cy="-14" r="8" fill="#ff8f8f" opacity=".6"/><circle cx="42" cy="-14" r="8" fill="#ff8f8f" opacity=".6"/></g></g>`
-      + `<g id="girl">${girlSit()}</g><g id="bpm"><rect x="640" y="40" width="300" height="70" rx="20" fill="#fff" stroke="#ffb3a7" stroke-width="3"/><text id="bpmT" x="790" y="86" text-anchor="middle" font-size="28" font-weight="900" fill="#e0584a">🐢 Tim đập chậm</text></g>`;
+      + `<g id="girl">${girlSit()}</g><g id="bpm"><rect x="640" y="40" width="300" height="70" rx="20" fill="#fff" stroke="#ffb3a7" stroke-width="3"/><text id="bpmT" x="790" y="86" text-anchor="middle" font-size="28" font-weight="900" fill="#e0584a">${L('🐢 Tim đập chậm', '🐢 Slow heartbeat')}</text></g>`;
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Chạm vào trái tim, rồi thử Chạy nhảy nhé!');
-    const tb = el('div', 'toolbar'); tb.innerHTML = '<button class="chip on" data-m="sit">🪑 Ngồi yên</button><button class="chip" data-m="run">🏃‍♀️ Chạy nhảy</button>'; stage.appendChild(tb);
+    const ln = line(stage, L('👆 Chạm vào trái tim, rồi thử Chạy nhảy nhé!', '👆 Tap the heart, then try Run and jump!'));
+    const tb = el('div', 'toolbar'); tb.innerHTML = `<button class="chip on" data-m="sit">🪑 ${L('Ngồi yên', 'Sit still')}</button><button class="chip" data-m="run">🏃‍♀️ ${L('Chạy nhảy', 'Run and jump')}</button>`; stage.appendChild(tb);
     const hb = K.$('#hb', s), dots = K.$('#dots', s);
     const ringEl = K.$$('path', s).find(p => p.getAttribute('d') === ringPath);
     const len = ringEl.getTotalLength();
@@ -179,7 +179,7 @@
       beatsInMode++;
       if (modes.size === 2 && beatsInMode === 10 && !won) {
         won = true;
-        K.say('Trái tim làm việc chăm chỉ cả ngày lẫn đêm. Con nhớ ăn ngon, chạy chơi để tim khoẻ nhé!', { onend: () => K.win('Trái tim của bé khoẻ quá!') });
+        K.say(L('Trái tim làm việc chăm chỉ cả ngày lẫn đêm. Con nhớ ăn ngon, chạy chơi để tim khoẻ nhé!', 'Your heart works hard all day and all night. Eat good food and play outside to keep it strong!'), { onend: () => K.win(L('Trái tim của bé khoẻ quá!', 'What a strong, healthy heart!')) });
       }
       K.later(beat, period());
     }
@@ -197,13 +197,13 @@
       mode = m; beatsInMode = 0; modes.add(m);
       K.$$('.chip', tb).forEach(b => b.classList.toggle('on', b.dataset.m === m));
       K.$('#girl', s).innerHTML = m === 'sit' ? girlSit() : girlRun();
-      K.$('#bpmT', s).textContent = m === 'sit' ? '🐢 Tim đập chậm' : '🐇 Tim đập nhanh!';
-      ln.textContent = m === 'sit' ? '🪑 Ngồi yên: tim đập chậm' : '🏃‍♀️ Chạy nhảy: tim đập nhanh';
-      K.say(m === 'sit' ? 'Khi con ngồi yên, tim đập chậm lại, nhẹ nhàng.' : 'Khi con chạy nhảy, tim đập nhanh hơn để đưa thêm máu đến đôi chân.');
+      K.$('#bpmT', s).textContent = m === 'sit' ? L('🐢 Tim đập chậm', '🐢 Slow heartbeat') : L('🐇 Tim đập nhanh!', '🐇 Fast heartbeat!');
+      ln.textContent = m === 'sit' ? L('🪑 Ngồi yên: tim đập chậm', '🪑 Sitting still: slow heartbeat') : L('🏃‍♀️ Chạy nhảy: tim đập nhanh', '🏃‍♀️ Running and jumping: fast heartbeat');
+      K.say(m === 'sit' ? L('Khi con ngồi yên, tim đập chậm lại, nhẹ nhàng.', 'When you sit still, your heart beats slowly and gently.') : L('Khi con chạy nhảy, tim đập nhanh hơn để đưa thêm máu đến đôi chân.', 'When you run and jump, your heart beats faster to send more blood to your legs.'));
     }
     K.$$('.chip', tb).forEach(b => K.tap(b, () => { K.sfx.tap(); setMode(b.dataset.m); }));
-    K.tap(K.$('#heart', s), () => { K.wiggle(K.$('#heart', s)); K.say('Thình thịch, thình thịch! Con đặt tay lên ngực trái để nghe tim mình đập nhé.'); });
-    K.say('Đây là trái tim. Trái tim đập thình thịch suốt ngày đêm, bơm máu đi khắp cơ thể con.');
+    K.tap(K.$('#heart', s), () => { K.wiggle(K.$('#heart', s)); K.say(L('Thình thịch, thình thịch! Con đặt tay lên ngực trái để nghe tim mình đập nhé.', 'Thump thump, thump thump! Put your hand on the left side of your chest to feel your own heart beat.')); });
+    K.say(L('Đây là trái tim. Trái tim đập thình thịch suốt ngày đêm, bơm máu đi khắp cơ thể con.', 'This is a heart. It beats thump thump all day and all night, pumping blood all around your body.'));
   }
 
   /* ================= 3. Hành trình miếng ăn ================= */
@@ -213,9 +213,9 @@
     const P2 = 'M618 322 C668 310 676 350 650 362 C622 374 606 352 628 342 C650 334 660 360 640 376';
     const P3 = 'M640 382 L540 398 Q520 404 540 412 L660 426 Q680 432 660 440 L540 454 Q520 460 540 468 L660 482 Q680 488 660 496 L600 506';
     const FOODS = {
-      apple: { n: 'quả táo', c: '#ff5d5d', art: `<circle r="36" fill="#ff5d5d"/><path d="M0 -34 q4 -14 14 -16" stroke="#6b3e1e" stroke-width="5" fill="none"/><ellipse cx="16" cy="-42" rx="12" ry="6" fill="#5fbf4a"/><circle cx="-12" cy="-12" r="8" fill="#fff" opacity=".5"/>` },
-      rice: { n: 'cơm', c: '#fff8e6', art: ART.bowl(0, 30, 0.9) },
-      veg: { n: 'bông cải xanh', c: '#5fbf4a', art: `<rect x="-8" y="0" width="16" height="36" rx="6" fill="#9ad06a"/><g fill="#3fa34d"><circle cx="-20" cy="-6" r="18"/><circle cx="20" cy="-6" r="18"/><circle cx="0" cy="-20" r="20"/><circle cx="0" cy="2" r="16"/></g>` },
+      apple: { n: L('quả táo', 'apple'), c: '#ff5d5d', art: `<circle r="36" fill="#ff5d5d"/><path d="M0 -34 q4 -14 14 -16" stroke="#6b3e1e" stroke-width="5" fill="none"/><ellipse cx="16" cy="-42" rx="12" ry="6" fill="#5fbf4a"/><circle cx="-12" cy="-12" r="8" fill="#fff" opacity=".5"/>` },
+      rice: { n: L('cơm', 'rice'), c: '#fff8e6', art: ART.bowl(0, 30, 0.9) },
+      veg: { n: L('bông cải xanh', 'broccoli'), c: '#5fbf4a', art: `<rect x="-8" y="0" width="16" height="36" rx="6" fill="#9ad06a"/><g fill="#3fa34d"><circle cx="-20" cy="-6" r="18"/><circle cx="20" cy="-6" r="18"/><circle cx="0" cy="-20" r="20"/><circle cx="0" cy="2" r="16"/></g>` },
     };
     const TR = { apple: [130, 150], rice: [130, 310], veg: [130, 470] };
     const label = (id, x, y, lx, ly, t) => `<g id="lb-${id}"><path d="M${x} ${y} L${lx} ${ly}" stroke="#c9b8e8" stroke-width="3" stroke-dasharray="6 5"/><rect x="${lx - (lx > 600 ? 0 : 160)}" y="${ly - 26}" width="160" height="48" rx="16" fill="#fff" stroke="#e6dff3" stroke-width="3"/><text x="${lx + (lx > 600 ? 80 : -80)}" y="${ly + 7}" text-anchor="middle" font-size="24" font-weight="900" fill="#3a2d5f">${t}</text></g>`;
@@ -227,12 +227,12 @@
       + `<g id="mouth"><ellipse cx="${MX}" cy="${MY - 6}" rx="22" ry="14" fill="#a83b3b"/><ellipse cx="${MX}" cy="${MY + 2}" rx="12" ry="5" fill="#ff8a9a"/></g>`
       + `<g id="stom"><path d="M610 310 Q690 290 690 350 Q688 392 640 386 Q612 382 618 360 Q640 362 642 348 Q630 330 610 310 Z" fill="#ff9e8f" stroke="#e57787" stroke-width="3"/></g>`
       + `<path d="${P3}" stroke="#e8946a" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${P3}" stroke="#ffb38a" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-      + label('mieng', MX - 26, MY - 4, 400, 150, 'Miệng') + label('thucquan', MX - 10, 240, 400, 250, 'Thực quản') + label('daday', 690, 340, 760, 330, 'Dạ dày') + label('ruot', 540, 440, 400, 450, 'Ruột')
+      + label('mieng', MX - 26, MY - 4, 400, 150, L('Miệng', 'Mouth')) + label('thucquan', MX - 10, 240, 400, 250, L('Thực quản', 'Food pipe')) + label('daday', 690, 340, 760, 330, L('Dạ dày', 'Stomach')) + label('ruot', 540, 440, 400, 450, L('Ruột', 'Intestines'))
       + `<path id="p1" d="${P1}" fill="none"/><path id="p2" d="${P2}" fill="none"/><path id="p3" d="${P3}" fill="none"/>`
       + `<circle id="bolus" r="14" fill="#fff" stroke="#3a2d5f" stroke-width="3" opacity="0"/><g id="sparks"></g>`
       + Object.entries(FOODS).map(([k, f]) => `<g class="food" data-k="${k}" transform="translate(${TR[k][0]} ${TR[k][1]})"><circle r="56" fill="transparent"/>${f.art}</g>`).join('');
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Kéo một món ăn vào miệng bé nhé!');
+    const ln = line(stage, L('👆 Kéo một món ăn vào miệng bé nhé!', '👆 Drag some food into her mouth!'));
     const bolus = K.$('#bolus', s);
     let busy = false, eaten = 0, alive = true;
     K.onLeave(() => { alive = false; });
@@ -252,29 +252,29 @@
     async function journey(f) {
       busy = true;
       bolus.setAttribute('fill', f.c); bolus.setAttribute('cx', MX); bolus.setAttribute('cy', MY); bolus.setAttribute('opacity', 0);
-      hl('mieng'); ln.textContent = '👄 Miệng';
+      hl('mieng'); ln.textContent = L('👄 Miệng', '👄 Mouth');
       K.$('#mouth', s).classList.add('bd-chew'); [0, 300, 600, 900].forEach(t => K.later(() => K.sfx.pop(), t));
-      await sayP(K, `Măm măm, ${f.n} ngon quá! Răng nhai nhai cho thức ăn nhỏ ra.`); if (!alive) return;
+      await sayP(K, L(`Măm măm, ${f.n} ngon quá! Răng nhai nhai cho thức ăn nhỏ ra.`, `Yum yum, the ${f.n} is so tasty! Teeth chew and chew to make the food small.`)); if (!alive) return;
       K.$('#mouth', s).classList.remove('bd-chew');
-      bolus.setAttribute('opacity', 1); hl('thucquan'); ln.textContent = '⬇️ Thực quản';
-      K.say('Ực! Thức ăn trượt xuống ống thực quản.');
+      bolus.setAttribute('opacity', 1); hl('thucquan'); ln.textContent = L('⬇️ Thực quản', '⬇️ Food pipe');
+      K.say(L('Ực! Thức ăn trượt xuống ống thực quản.', 'Gulp! The food slides down the food pipe. Its real name is the esophagus.'));
       await travel('p1', 2200); if (!alive) return;
-      hl('daday'); ln.textContent = '🥣 Dạ dày'; K.$('#stom', s).classList.add('bd-squish');
-      K.say('Dạ dày bóp bóp, trộn thức ăn nhuyễn ra như cháo.');
+      hl('daday'); ln.textContent = L('🥣 Dạ dày', '🥣 Stomach'); K.$('#stom', s).classList.add('bd-squish');
+      K.say(L('Dạ dày bóp bóp, trộn thức ăn nhuyễn ra như cháo.', 'The stomach squeezes and mixes the food until it is soft and mushy, like porridge.'));
       await travel('p2', 2600); await wait(K, 600); if (!alive) return;
       K.$('#stom', s).classList.remove('bd-squish');
-      hl('ruot'); ln.textContent = '🌀 Ruột';
-      K.say('Ruột dài ngoằn ngoèo lấy chất bổ, đưa vào máu đi nuôi cơ thể.');
+      hl('ruot'); ln.textContent = L('🌀 Ruột', '🌀 Intestines');
+      K.say(L('Ruột dài ngoằn ngoèo lấy chất bổ, đưa vào máu đi nuôi cơ thể.', 'The long, twisty intestines take out the good stuff and send it into the blood to feed your body.'));
       await travel('p3', 4200); if (!alive) return;
       bolus.setAttribute('opacity', 0); hl(null);
       const sp = K.$('#sparks', s);
       sp.innerHTML = [[540, 250], [680, 230], [520, 470], [690, 480], [600, 540], [470, 360], [730, 380]].map(([x, y], i) => `<g class="bd-spark" style="animation-delay:${i * 0.12}s">${ART.star(x, y, 16, '#ffd84a')}</g>`).join('');
-      K.sfx.magic(); ln.textContent = '💪 Chất bổ giúp con lớn!';
-      await sayP(K, 'Chất bổ giúp con lớn nhanh, khoẻ mạnh và có sức để chơi!'); if (!alive) return;
+      K.sfx.magic(); ln.textContent = L('💪 Chất bổ giúp con lớn!', '💪 Good food helps you grow!');
+      await sayP(K, L('Chất bổ giúp con lớn nhanh, khoẻ mạnh và có sức để chơi!', 'The good stuff helps you grow big and strong, with lots of energy to play!')); if (!alive) return;
       sp.innerHTML = '';
       eaten++; busy = false;
-      if (eaten >= 2) K.win('Bé biết thức ăn đi đâu rồi!');
-      else { ln.textContent = '👆 Cho bé ăn thêm một món nữa nhé!'; K.say('Con cho bé ăn thêm một món nữa nhé!'); }
+      if (eaten >= 2) K.win(L('Bé biết thức ăn đi đâu rồi!', 'Now you know where food goes!'));
+      else { ln.textContent = L('👆 Cho bé ăn thêm một món nữa nhé!', '👆 Feed her one more food!'); K.say(L('Con cho bé ăn thêm một món nữa nhé!', 'Let\'s feed her one more food!')); }
     }
     K.$$('.food', s).forEach(g => {
       const f = FOODS[g.dataset.k];
@@ -287,7 +287,7 @@
         },
       });
     });
-    K.say('Thức ăn đi đâu sau khi con ăn nhỉ? Con kéo một món ăn vào miệng bé để xem nhé!');
+    K.say(L('Thức ăn đi đâu sau khi con ăn nhỉ? Con kéo một món ăn vào miệng bé để xem nhé!', 'Where does food go after you eat it? Drag some food into her mouth to find out!'));
   }
 
   /* ================= 4. Năm giác quan ================= */
@@ -300,11 +300,11 @@
       rainbow: `${['#ff5d5d', '#ff9a3d', '#ffd84a', '#5fcf5a', '#4fa3ff', '#6a5ae0', '#b06ae0'].map((c, i) => `<path d="M${-140 + i * 16} 60 A${140 - i * 16} ${140 - i * 16} 0 0 1 ${140 - i * 16} 60" stroke="${c}" stroke-width="16" fill="none"/>`).join('')}${ART.cloud(-130, 66, 0.7, '')}${ART.cloud(130, 66, 0.7, '')}`,
     };
     const Q = [
-      { o: 'flower', a: 'mui', q: 'Con dùng gì để ngửi bông hoa thơm?', ok: 'Đúng rồi! Mũi để ngửi. Hoa thơm quá!' },
-      { o: 'bell', a: 'tai', q: 'Leng keng! Con dùng gì để nghe tiếng chuông?', ok: 'Đúng rồi! Tai để nghe. Leng keng, leng keng!' },
-      { o: 'lemon', a: 'luoi', q: 'Con dùng gì để nếm vị chua chua của quả chanh?', ok: 'Đúng rồi! Lưỡi để nếm. Chua quá đi!' },
-      { o: 'cat', a: 'tay', q: 'Con dùng gì để sờ bộ lông mềm mại của chú mèo?', ok: 'Đúng rồi! Tay để sờ. Lông mèo mềm mềm!' },
-      { o: 'rainbow', a: 'mat', q: 'Con dùng gì để nhìn cầu vồng bảy màu?', ok: 'Đúng rồi! Mắt để nhìn. Cầu vồng đẹp quá!' },
+      { o: 'flower', a: 'mui', q: L('Con dùng gì để ngửi bông hoa thơm?', 'What do you use to smell a sweet flower?'), ok: L('Đúng rồi! Mũi để ngửi. Hoa thơm quá!', 'Yes! Your nose is for smelling. The flower smells so nice!') },
+      { o: 'bell', a: 'tai', q: L('Leng keng! Con dùng gì để nghe tiếng chuông?', 'Ding ding! What do you use to hear the bell?'), ok: L('Đúng rồi! Tai để nghe. Leng keng, leng keng!', 'Yes! Your ears are for hearing. Ding ding, ding ding!') },
+      { o: 'lemon', a: 'luoi', q: L('Con dùng gì để nếm vị chua chua của quả chanh?', 'What do you use to taste a sour lemon?'), ok: L('Đúng rồi! Lưỡi để nếm. Chua quá đi!', 'Yes! Your tongue is for tasting. So sour!') },
+      { o: 'cat', a: 'tay', q: L('Con dùng gì để sờ bộ lông mềm mại của chú mèo?', 'What do you use to feel the cat\'s soft fur?'), ok: L('Đúng rồi! Tay để sờ. Lông mèo mềm mềm!', 'Yes! Your hands are for touching. The fur is so soft!') },
+      { o: 'rainbow', a: 'mat', q: L('Con dùng gì để nhìn cầu vồng bảy màu?', 'What do you use to see a colorful rainbow?'), ok: L('Đúng rồi! Mắt để nhìn. Cầu vồng đẹp quá!', 'Yes! Your eyes are for seeing. What a pretty rainbow!') },
     ];
     const FX = 270, FY = 290;
     const h = `<rect width="1000" height="600" fill="#fff3ef"/>`
@@ -321,7 +321,7 @@
     const s = K.svg(stage, h);
     const ln = line(stage);
     const tb = el('div', 'toolbar bd-senses');
-    const SN = { mat: '👀 Mắt', tai: '👂 Tai', mui: '👃 Mũi', luoi: '👅 Lưỡi', tay: '✋ Tay' };
+    const SN = { mat: L('👀 Mắt', '👀 Eyes'), tai: L('👂 Tai', '👂 Ears'), mui: L('👃 Mũi', '👃 Nose'), luoi: L('👅 Lưỡi', '👅 Tongue'), tay: L('✋ Tay', '✋ Hands') };
     tb.innerHTML = Object.entries(SN).map(([k, v]) => `<button class="chip" data-a="${k}">${v}</button>`).join('');
     stage.appendChild(tb);
     const order = K.shuffle(Q);
@@ -345,16 +345,16 @@
         K.$(`.sl[data-i="${score - 1}"] path`, s).setAttribute('fill', '#ffc63d');
         ln.textContent = '✅ ' + q.ok;
         K.say(q.ok, { onend: () => {
-          if (score >= 5) { K.win('Bé biết hết 5 giác quan rồi!'); return; }
+          if (score >= 5) { K.win(L('Bé biết hết 5 giác quan rồi!', 'You know all 5 senses!')); return; }
           qi++; K.later(ask, 400);
         } });
       } else {
         K.sfx.oops(); K.wiggle(b);
-        K.say(`${SN[a].split(' ')[1]} à? Chưa đúng rồi, con thử lại nhé!`);
+        K.say(L(`${SN[a].split(' ')[1]} à? Chưa đúng rồi, con thử lại nhé!`, `${SN[a].split(' ')[1]}? Not quite. Try again!`));
       }
     }));
     K.$('#obj', s).innerHTML = OBJ[order[0].o];
-    K.say('Mình có năm giác quan: mắt để nhìn, tai để nghe, mũi để ngửi, lưỡi để nếm và tay để sờ.', { onend: () => K.later(ask, 300) });
+    K.say(L('Mình có năm giác quan: mắt để nhìn, tai để nghe, mũi để ngửi, lưỡi để nếm và tay để sờ.', 'We have five senses: eyes to see, ears to hear, a nose to smell, a tongue to taste, and hands to touch.'), { onend: () => K.later(ask, 300) });
     ln.textContent = '👀 👂 👃 👅 ✋';
   }
 
@@ -375,7 +375,7 @@
     germAt.forEach((ti, k) => { const t = teeth[ti]; h += germ(t.x, t.up ? t.y + 48 : t.y + 34, GC[k % 4], ti); });
     h += `<g id="foam"></g><g id="shine"></g><g id="brush" transform="translate(880 520)" pointer-events="none"><g transform="rotate(-35)"><rect x="-12" y="0" width="24" height="170" rx="12" fill="#4fa3ff"/><rect x="-10" y="60" width="20" height="40" rx="8" fill="#7cc0ff"/><rect x="-20" y="-50" width="40" height="54" rx="8" fill="#fff" stroke="#cfd6e6" stroke-width="3"/>${[-12, -4, 4, 12].map(x => `<rect x="${x - 2}" y="-64" width="5" height="18" rx="2" fill="#bfe6ff"/>`).join('')}<ellipse cx="0" cy="-68" rx="24" ry="10" fill="#fff"/></g></g>`;
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Kéo ngón tay chà lên răng để đuổi vi khuẩn!');
+    const ln = line(stage, L('👆 Kéo ngón tay chà lên răng để đuổi vi khuẩn!', '👆 Rub your finger over the teeth to chase the germs away!'));
     const brush = K.$('#brush', s), foam = K.$('#foam', s);
     const hp = {}; germAt.forEach(i => hp[i] = 700);
     let down = false, lastP = null, lastFoam = 0, lastSnd = 0, left = germAt.length, done = false;
@@ -397,8 +397,8 @@
           if (hp[i] <= 0) {
             const g = K.$(`.germ[data-i="${i}"]`, s); g.classList.add('bd-pop'); K.later(() => g.remove(), 450);
             K.sfx.pop(); K.burst(e.clientX, e.clientY, '✨', 5); left--;
-            ln.textContent = left ? `🦠 Còn ${left} con vi khuẩn` : '✨ Sạch bong!';
-            if (left && Math.random() < 0.5) K.say(K.pick(['Bye bye vi khuẩn!', 'Đi chỗ khác chơi nha!', 'Sạch rồi!', 'Chà tiếp nào!']));
+            ln.textContent = left ? L(`🦠 Còn ${left} con vi khuẩn`, `🦠 ${left} germ${left > 1 ? 's' : ''} left`) : L('✨ Sạch bong!', '✨ Squeaky clean!');
+            if (left && Math.random() < 0.5) K.say(K.pick(L(['Bye bye vi khuẩn!', 'Đi chỗ khác chơi nha!', 'Sạch rồi!', 'Chà tiếp nào!'], ['Bye bye, germ!', 'Go away, germ!', 'All clean!', 'Keep brushing!'])));
             if (!left) finish();
           }
         }
@@ -412,8 +412,8 @@
       done = true;
       K.$('#shine', s).innerHTML = teeth.map((t, i) => i % 2 ? '' : `<g class="bd-spark" style="animation-delay:${i * 0.1}s">${ART.star(t.x + 18, (t.up ? t.y + 20 : t.y + 10), 12, '#fff8b0')}</g>`).join('');
       K.sfx.magic();
-      K.later(() => K.sayQ(['Răng trắng tinh rồi!', 'Con nhớ đánh răng hai lần mỗi ngày: buổi sáng và trước khi đi ngủ nhé.'], () => K.win('Hàm răng của bé sạch bong!')), 500);
+      K.later(() => K.sayQ(L(['Răng trắng tinh rồi!', 'Con nhớ đánh răng hai lần mỗi ngày: buổi sáng và trước khi đi ngủ nhé.'], ['Your teeth are sparkly white!', 'Remember to brush your teeth two times a day: in the morning and before bed.']), () => K.win(L('Hàm răng của bé sạch bong!', 'Squeaky clean teeth!'))), 500);
     }
-    K.say('Ối, có vi khuẩn trên răng! Con cầm bàn chải chà thật kỹ để đuổi chúng đi nhé!');
+    K.say(L('Ối, có vi khuẩn trên răng! Con cầm bàn chải chà thật kỹ để đuổi chúng đi nhé!', 'Oh no, there are germs on the teeth! Grab the toothbrush and scrub them away!'));
   }
 })();

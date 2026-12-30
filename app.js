@@ -16,10 +16,16 @@ const KP = (() => {
 
   /* ---------------- state ---------------- */
   const KEY = 'be-kham-pha-v1';
-  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '' };
+  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '', voiceEn: '', lang: 'vi' };
   let S;
   try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = structuredClone(DEFAULT); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  const EN = S.lang === 'en';
+  document.documentElement.lang = EN ? 'en' : 'vi';
+  document.title = EN ? 'Little Explorer' : 'Bé Khám Phá';
+  /** L(tiếng Việt, English) — chọn chuỗi theo ngôn ngữ đang dùng (đổi ngôn ngữ = tải lại trang) */
+  const L = (vi, en) => (EN && en != null ? en : vi);
+  function setLang(lang) { S.lang = lang; save(); stopVoice(); location.reload(); }
 
   /* ---------------- timers (dọn khi đổi màn) ---------------- */
   let timers = [], cleanups = [];
@@ -36,8 +42,11 @@ const KP = (() => {
   let viVoice = null, viVoices = [], lastSaid = '', qToken = 0;
   const voiceScore = v => (/premium/i.test(v.voiceURI + v.name) ? 100 : /enhanced|natural|neural/i.test(v.voiceURI + v.name) ? 60 : 0) + (/Linh/i.test(v.name) ? 5 : 0);
   function loadVoice() {
-    viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
-    viVoice = viVoices.find(v => v.voiceURI === S.voice) || viVoices[0] || null;
+    const want = EN ? /^en/i : /^vi/i, pref = EN ? /^en[-_]US/i : /^vi/i;
+    viVoices = speechSynthesis.getVoices().filter(v => want.test(v.lang))
+      .sort((a, b) => voiceScore(b) - voiceScore(a) + (pref.test(b.lang) ? 3 : 0) - (pref.test(a.lang) ? 3 : 0) + (EN ? (/Samantha|Ava|Allison/i.test(b.name) ? 2 : 0) - (/Samantha|Ava|Allison/i.test(a.name) ? 2 : 0) : 0));
+    const saved = EN ? S.voiceEn : S.voice;
+    viVoice = viVoices.find(v => v.voiceURI === saved) || viVoices[0] || null;
   }
   if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
   function stopVoice() { qToken++; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
@@ -50,8 +59,8 @@ const KP = (() => {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     if (viVoice) u.voice = viVoice;
-    u.lang = 'vi-VN';
-    u.rate = (o.rate || 0.92) * S.rate;
+    u.lang = EN ? 'en-US' : 'vi-VN';
+    u.rate = (o.rate || (EN ? 0.9 : 0.92)) * S.rate;
     u.pitch = o.pitch || 1.12;
     let fired = false;
     const end = () => { if (fired || tok !== qToken) return; fired = true; o.onend && o.onend(); };
@@ -271,10 +280,10 @@ const KP = (() => {
     S.done[key] = Date.now(); save();
     sfx.win(); confetti(60);
     const ov = el('div', 'overlay');
-    ov.innerHTML = `<div class="winbox"><div class="sticker">${cur.item.emoji}</div><h2>${esc(text || 'Bé giỏi quá!')}</h2><p>${first ? 'Bé nhận được hình dán mới!' : 'Bé đã có hình dán này rồi nè.'}</p>
-      <div class="row"><button class="btn again">🔁 Chơi lại</button><button class="btn go col-mint">✨ Bài khác</button></div></div>`;
+    ov.innerHTML = `<div class="winbox"><div class="sticker">${cur.item.emoji}</div><h2>${esc(text || L('Bé giỏi quá!', 'Great job!'))}</h2><p>${first ? L('Bé nhận được hình dán mới!', 'You got a new sticker!') : L('Bé đã có hình dán này rồi nè.', 'You already have this sticker.')}</p>
+      <div class="row"><button class="btn again">🔁 ${L('Chơi lại', 'Again')}</button><button class="btn go col-mint">✨ ${L('Bài khác', 'More')}</button></div></div>`;
     fx.appendChild(ov);
-    say((text || 'Bé giỏi quá!') + (first ? ' Bé nhận được một hình dán mới!' : ''));
+    say((text || L('Bé giỏi quá!', 'Great job!')) + (first ? L(' Bé nhận được một hình dán mới!', ' You got a new sticker!') : ''));
     tap($('.again', ov), () => { ov.remove(); openItem(cur.mod, cur.item); });
     tap($('.go', ov), () => { ov.remove(); openModule(cur.mod); });
   }
@@ -285,9 +294,10 @@ const KP = (() => {
   function chrome(title, onBack, col) {
     app.innerHTML = '';
     const top = el('div', 'top ' + (col ? 'col-' + col : ''));
-    top.innerHTML = `${onBack ? '<button class="back" aria-label="Quay lại">◀</button>' : '<span></span>'}<h1>${title}</h1><button class="gear" aria-label="Phụ huynh (giữ 1 giây)">⚙️</button>`;
+    top.innerHTML = `${onBack ? '<button class="back" aria-label="Back">◀</button>' : `<button class="lang" aria-label="Language">${EN ? '🇬🇧' : '🇻🇳'}</button>`}<h1>${title}</h1><button class="gear" aria-label="Parents (hold 1s)">⚙️</button>`;
     app.appendChild(top);
     if (onBack) tap($('.back', top), () => { sfx.tap(); onBack(); });
+    else tap($('.lang', top), () => { sfx.tap(); setLang(EN ? 'vi' : 'en'); });
     holdGear($('.gear', top));
     return top;
   }
@@ -295,16 +305,16 @@ const KP = (() => {
   function home() {
     clearScreen(); closeCard(); cur = null;
     document.body.dataset.mod = '';
-    chrome(`Bé Khám Phá <span class="sub">của ${esc(S.name)}</span>`);
+    chrome(L(`Bé Khám Phá <span class="sub">của ${esc(S.name)}</span>`, `Little Explorer <span class="sub">· ${esc(S.name)}</span>`));
     const total = MODS.reduce((a, m) => a + m.items.length, 0), got = MODS.reduce((a, m) => a + doneCount(m), 0);
     const g = el('div', 'home');
     g.innerHTML = MODS.map((m, k) => `<button class="mod col-${m.col}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
       <div class="mod-name">${m.emoji} ${esc(m.title)}</div><div class="mod-desc">${esc(m.desc || '')}</div><div class="mod-prog">⭐ ${doneCount(m)}/${m.items.length}</div></button>`).join('')
-      + `<button class="book" data-k="book"><span>📒</span> Hình dán của bé <b>${got}/${total}</b></button>`;
+      + `<button class="book" data-k="book"><span>📒</span> ${L('Hình dán của bé', 'My stickers')} <b>${got}/${total}</b></button>`;
     app.appendChild(g);
     $$('.mod', g).forEach(b => tap(b, () => { sfx.tap(); openModule(MODS[+b.dataset.k]); }));
     tap($('.book', g), () => { sfx.tap(); stickerBook(); });
-    say(`Chào ${S.name}! Hôm nay mình khám phá gì nào?`);
+    say(L(`Chào ${S.name}! Hôm nay mình khám phá gì nào?`, `Hi ${S.name}! What shall we explore today?`));
   }
   function openModule(m) {
     clearScreen(); closeCard(); cur = null;
@@ -326,11 +336,11 @@ const KP = (() => {
     const stage = el('div', 'stage');
     app.appendChild(stage);
     try { const c = it.run(stage, API); if (typeof c === 'function') onLeave(c); }
-    catch (err) { console.error(err); stage.innerHTML = `<p class="err">Ối, bài này bị lỗi: ${esc(err.message)}</p>`; }
+    catch (err) { console.error(err); stage.innerHTML = `<p class="err">${L('Ối, bài này bị lỗi', 'Oops, something went wrong')}: ${esc(err.message)}</p>`; }
   }
   function stickerBook() {
     clearScreen();
-    chrome('📒 Hình dán của bé', home);
+    chrome('📒 ' + L('Hình dán của bé', 'My stickers'), home);
     const g = el('div', 'stickers');
     g.innerHTML = MODS.map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
       const has = S.done[m.id + '/' + it.id];
@@ -339,7 +349,7 @@ const KP = (() => {
     app.appendChild(g);
     document.body.classList.add('scroll'); onLeave(() => document.body.classList.remove('scroll'));
     const n = Object.keys(S.done).length;
-    say(n ? `Bé đã có ${n} hình dán rồi! Giỏi quá!` : 'Bé chơi các bài để nhận hình dán nhé!');
+    say(n ? L(`Bé đã có ${n} hình dán rồi! Giỏi quá!`, `You have ${n} stickers! Wonderful!`) : L('Bé chơi các bài để nhận hình dán nhé!', 'Play the games to collect stickers!'));
   }
 
   /* ---------------- phụ huynh ---------------- */
@@ -350,7 +360,16 @@ const KP = (() => {
   }
   function parent() {
     const ov = el('div', 'overlay');
-    ov.innerHTML = `<div class="panel"><button class="x">✕</button><h2>⚙️ Phụ huynh</h2>
+    ov.innerHTML = EN ? `<div class="panel"><button class="x">✕</button><h2>⚙️ Parents</h2>
+      <label>Language <select id="pLang"><option value="vi">Tiếng Việt 🇻🇳</option><option value="en" selected>English 🇬🇧</option></select></label>
+      <label>Child's name <input id="pName" value="${esc(S.name)}"></label>
+      <label>Voice <select id="pVoice"></select></label>
+      <label>Speech speed <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Test</button></label>
+      <p class="note" id="pNote"></p>
+      <button class="btn sm col-coral" id="pReset">Remove stickers</button>
+      <p class="note">Tip: sit together and ask "Why do you think so?" after each lesson. Tap characters and body parts to hear them. On iPad: Settings → Accessibility → Spoken Content → Voices → English → download an "Enhanced" voice (e.g. Ava or Samantha) for a nicer voice.</p></div>`
+    : `<div class="panel"><button class="x">✕</button><h2>⚙️ Phụ huynh</h2>
+      <label>Ngôn ngữ <select id="pLang"><option value="vi" selected>Tiếng Việt 🇻🇳</option><option value="en">English 🇬🇧</option></select></label>
       <label>Tên bé <input id="pName" value="${esc(S.name)}"></label>
       <label>Giọng đọc <select id="pVoice"></select></label>
       <label>Tốc độ đọc <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Thử</button></label>
@@ -360,19 +379,20 @@ const KP = (() => {
     fx.appendChild(ov);
     const fill = () => {
       const tag = v => voiceScore(v) >= 100 ? ' ⭐' : voiceScore(v) >= 60 ? ' ✨' : '';
-      $('#pVoice', ov).innerHTML = viVoices.map(v => `<option value="${esc(v.voiceURI)}" ${viVoice === v ? 'selected' : ''}>${esc(v.name)}${tag(v)}</option>`).join('') || '<option>(chưa có giọng tiếng Việt)</option>';
-      $('#pNote', ov).textContent = viVoices.length ? `${viVoices.length} giọng tiếng Việt trên máy.` : 'Máy chưa có giọng tiếng Việt.';
+      $('#pVoice', ov).innerHTML = viVoices.map(v => `<option value="${esc(v.voiceURI)}" ${viVoice === v ? 'selected' : ''}>${esc(v.name)}${tag(v)}</option>`).join('') || `<option>${L('(chưa có giọng tiếng Việt)', '(no English voice)')}</option>`;
+      $('#pNote', ov).textContent = viVoices.length ? L(`${viVoices.length} giọng tiếng Việt trên máy.`, `${viVoices.length} English voices on this device.`) : L('Máy chưa có giọng tiếng Việt.', 'No English voice found.');
     };
     fill();
-    $('#pVoice', ov).onchange = e => { S.voice = e.target.value; save(); loadVoice(); say('Xin chào bé!'); };
+    $('#pVoice', ov).onchange = e => { if (EN) S.voiceEn = e.target.value; else S.voice = e.target.value; save(); loadVoice(); say(L('Xin chào bé!', 'Hello there!')); };
+    $('#pLang', ov).onchange = e => setLang(e.target.value);
     $('#pRate', ov).oninput = e => { S.rate = +e.target.value; save(); };
-    $('#pName', ov).onchange = e => { S.name = e.target.value.trim() || 'Bé'; save(); };
-    tap($('#pTest', ov), () => say('Ngày xửa ngày xưa, có một cây tre trăm đốt.'));
-    tap($('#pReset', ov), () => { if (confirm('Xoá hết hình dán?')) { S.done = {}; save(); ov.remove(); home(); } });
+    $('#pName', ov).onchange = e => { S.name = e.target.value.trim() || L('Bé', 'Kiddo'); save(); };
+    tap($('#pTest', ov), () => say(L('Ngày xửa ngày xưa, có một cây tre trăm đốt.', 'Once upon a time, there was a bamboo tree with one hundred knots.')));
+    tap($('#pReset', ov), () => { if (confirm(L('Xoá hết hình dán?', 'Remove all stickers?'))) { S.done = {}; save(); ov.remove(); home(); } });
     tap($('.x', ov), () => { ov.remove(); if (!cur) home(); });
   }
 
-  const API = { S, save, say, sayQ, stopVoice, sfx, tone, noise, later, every, onLeave, confetti, toast, burst, wiggle, svg, pt, drag, tap, sayables, card, closeCard, story, win, $, $$, el, esc, rnd, pick, shuffle };
+  const API = { S, save, L, EN, setLang, say, sayQ, stopVoice, sfx, tone, noise, later, every, onLeave, confetti, toast, burst, wiggle, svg, pt, drag, tap, sayables, card, closeCard, story, win, $, $$, el, esc, rnd, pick, shuffle };
   return Object.assign(API, { module, home, MODS, openModule, openItem });
 })();
 
@@ -385,3 +405,5 @@ document.addEventListener('pointerdown', function unlock() {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch {}
   document.removeEventListener('pointerdown', unlock);
 }, { once: true });
+
+const L = KP.L; // dùng trong các file chủ đề: L('tiếng Việt', 'English')

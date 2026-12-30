@@ -50,16 +50,16 @@
   const planet = (id, x, y, r, face) => `<g transform="translate(${x} ${y}) scale(${r / 50})">${planetSVG(id, face)}</g>`;
 
   const BODIES = [
-    { id: 'sun', name: 'Mặt Trời', r: 44, orbit: 0, facts: ['Mặt Trời là một ngôi sao khổng lồ, rất rất nóng.', 'Mặt Trời cho chúng ta ánh sáng và hơi ấm.', 'Con không bao giờ được nhìn thẳng vào Mặt Trời nha, đau mắt lắm.'] },
-    { id: 'mercury', name: 'Sao Thủy', r: 9, orbit: 82, sp: 0.62, facts: ['Sao Thủy nhỏ nhất và ở gần Mặt Trời nhất.', 'Sao Thủy chạy một vòng quanh Mặt Trời nhanh nhất.'] },
-    { id: 'venus', name: 'Sao Kim', r: 14, orbit: 122, sp: 0.46, facts: ['Sao Kim là hành tinh nóng nhất, nóng hơn cả cái lò nướng.', 'Buổi tối, Sao Kim sáng lấp lánh, người ta gọi là sao Hôm.'] },
-    { id: 'earth', name: 'Trái Đất', r: 15, orbit: 164, sp: 0.36, facts: ['Trái Đất là ngôi nhà của chúng ta.', 'Trái Đất có nước, có không khí, có cây cối và các con vật.', 'Trái Đất có một người bạn đi cùng là Mặt Trăng.'] },
-    { id: 'mars', name: 'Sao Hỏa', r: 11, orbit: 206, sp: 0.28, facts: ['Sao Hỏa có màu đỏ vì đất đá ở đó có nhiều gỉ sắt.', 'Có những chiếc xe rô bốt đang chạy khám phá Sao Hỏa đó con.'] },
-    { id: 'jupiter', name: 'Sao Mộc', r: 30, orbit: 268, sp: 0.16, facts: ['Sao Mộc là hành tinh to nhất.', 'Sao Mộc to đến mức chứa được hơn một nghìn Trái Đất.', 'Vết đỏ trên Sao Mộc là một cơn bão khổng lồ.'] },
-    { id: 'saturn', name: 'Sao Thổ', r: 22, orbit: 334, sp: 0.12, facts: ['Sao Thổ có vành đai rất đẹp.', 'Vành đai làm bằng rất nhiều cục băng và đá nhỏ.'] },
-    { id: 'uranus', name: 'Sao Thiên Vương', r: 18, orbit: 398, sp: 0.085, facts: ['Sao Thiên Vương nằm nghiêng, giống như đang lăn tròn.', 'Nó có màu xanh ngọc và rất lạnh.'] },
-    { id: 'neptune', name: 'Sao Hải Vương', r: 17, orbit: 458, sp: 0.065, facts: ['Sao Hải Vương ở xa Mặt Trời nhất.', 'Ở đó lạnh buốt và có gió thổi rất mạnh.'] },
-    { id: 'moon', name: 'Mặt Trăng', r: 5, facts: ['Mặt Trăng là bạn của Trái Đất, quay quanh Trái Đất.', 'Mặt Trăng không tự sáng, nó mượn ánh sáng Mặt Trời.'] },
+    { id: 'sun', name: L('Mặt Trời', 'The Sun'), r: 44, orbit: 0, facts: [L('Mặt Trời là một ngôi sao khổng lồ, rất rất nóng.', 'The Sun is a giant star. It is very, very hot.'), L('Mặt Trời cho chúng ta ánh sáng và hơi ấm.', 'The Sun gives us light and keeps us warm.'), L('Con không bao giờ được nhìn thẳng vào Mặt Trời nha, đau mắt lắm.', 'Never look straight at the Sun. It can hurt your eyes!')] },
+    { id: 'mercury', name: L('Sao Thủy', 'Mercury'), r: 9, orbit: 82, sp: 0.62, facts: [L('Sao Thủy nhỏ nhất và ở gần Mặt Trời nhất.', 'Mercury is the smallest planet, and the closest to the Sun.'), L('Sao Thủy chạy một vòng quanh Mặt Trời nhanh nhất.', 'Mercury goes around the Sun the fastest.')] },
+    { id: 'venus', name: L('Sao Kim', 'Venus'), r: 14, orbit: 122, sp: 0.46, facts: [L('Sao Kim là hành tinh nóng nhất, nóng hơn cả cái lò nướng.', 'Venus is the hottest planet. It is hotter than an oven!'), L('Buổi tối, Sao Kim sáng lấp lánh, người ta gọi là sao Hôm.', 'In the evening, Venus shines so bright. People call it the Evening Star.')] },
+    { id: 'earth', name: L('Trái Đất', 'Earth'), r: 15, orbit: 164, sp: 0.36, facts: [L('Trái Đất là ngôi nhà của chúng ta.', 'Earth is our home.'), L('Trái Đất có nước, có không khí, có cây cối và các con vật.', 'Earth has water, air, trees and lots of animals.'), L('Trái Đất có một người bạn đi cùng là Mặt Trăng.', 'Earth has a friend that goes with it: the Moon.')] },
+    { id: 'mars', name: L('Sao Hỏa', 'Mars'), r: 11, orbit: 206, sp: 0.28, facts: [L('Sao Hỏa có màu đỏ vì đất đá ở đó có nhiều gỉ sắt.', 'Mars is red because its rocks and dust are full of rust.'), L('Có những chiếc xe rô bốt đang chạy khám phá Sao Hỏa đó con.', 'Robot cars are driving around and exploring Mars right now!')] },
+    { id: 'jupiter', name: L('Sao Mộc', 'Jupiter'), r: 30, orbit: 268, sp: 0.16, facts: [L('Sao Mộc là hành tinh to nhất.', 'Jupiter is the biggest planet.'), L('Sao Mộc to đến mức chứa được hơn một nghìn Trái Đất.', 'Jupiter is so big that more than one thousand Earths could fit inside.'), L('Vết đỏ trên Sao Mộc là một cơn bão khổng lồ.', 'The red spot on Jupiter is a giant storm.')] },
+    { id: 'saturn', name: L('Sao Thổ', 'Saturn'), r: 22, orbit: 334, sp: 0.12, facts: [L('Sao Thổ có vành đai rất đẹp.', 'Saturn has beautiful rings.'), L('Vành đai làm bằng rất nhiều cục băng và đá nhỏ.', 'The rings are made of lots and lots of little pieces of ice and rock.')] },
+    { id: 'uranus', name: L('Sao Thiên Vương', 'Uranus'), r: 18, orbit: 398, sp: 0.085, facts: [L('Sao Thiên Vương nằm nghiêng, giống như đang lăn tròn.', 'Uranus is tipped on its side, like it is rolling along.'), L('Nó có màu xanh ngọc và rất lạnh.', 'It is a pretty blue-green color, and very cold.')] },
+    { id: 'neptune', name: L('Sao Hải Vương', 'Neptune'), r: 17, orbit: 458, sp: 0.065, facts: [L('Sao Hải Vương ở xa Mặt Trời nhất.', 'Neptune is the farthest planet from the Sun.'), L('Ở đó lạnh buốt và có gió thổi rất mạnh.', 'It is freezing cold there, with super strong winds.')] },
+    { id: 'moon', name: L('Mặt Trăng', 'The Moon'), r: 5, facts: [L('Mặt Trăng là bạn của Trái Đất, quay quanh Trái Đất.', 'The Moon is Earth\'s friend. It goes around and around the Earth.'), L('Mặt Trăng không tự sáng, nó mượn ánh sáng Mặt Trời.', 'The Moon does not make its own light. It borrows light from the Sun.')] },
   ];
   const cardArt = b => ART.sky('space', 400, 300) + planet(b.id, 200, 150, b.id === 'saturn' ? 62 : b.id === 'uranus' ? 66 : 92, true);
 
@@ -93,17 +93,17 @@
 
   /* ---------------- chòm sao ---------------- */
   const CONS = [
-    { id: 'dipper', name: 'Gấu Lớn', pts: [[170, 170], [280, 190], [380, 235], [470, 300], [500, 420], [670, 430], [700, 300]], seq: [0, 1, 2, 3, 4, 5, 6, 3],
-      say: 'Chòm sao Gấu Lớn! Bảy ngôi sao này trông như cái gáo múc nước. Ngày xưa người ta nhìn nó để tìm đường.',
+    { id: 'dipper', name: L('Gấu Lớn', 'Big Bear'), pts: [[170, 170], [280, 190], [380, 235], [470, 300], [500, 420], [670, 430], [700, 300]], seq: [0, 1, 2, 3, 4, 5, 6, 3],
+      say: L('Chòm sao Gấu Lớn! Bảy ngôi sao này trông như cái gáo múc nước. Ngày xưa người ta nhìn nó để tìm đường.', 'The Big Bear! These seven stars look like a big water scoop. We call it the Big Dipper. Long ago, people used it to find their way.'),
       pic: `<path d="M470 300 L500 420 L670 430 L700 300 Q600 280 470 300 Z" fill="#8a6a3a" opacity=".5"/><path d="M180 170 L280 190 L380 235 L470 300" stroke="#c9a06a" stroke-width="22" fill="none" stroke-linecap="round" opacity=".55"/><path d="M490 330 Q585 345 690 325" stroke="#7fd3ff" stroke-width="12" fill="none" opacity=".7"/><circle cx="610" cy="470" r="9" fill="#7fd3ff" opacity=".7"/><circle cx="640" cy="500" r="6" fill="#7fd3ff" opacity=".7"/>` },
-    { id: 'swan', name: 'Thiên Nga', pts: [[500, 100], [500, 230], [500, 350], [500, 490], [300, 180], [700, 180]], seq: [0, 1, 2, 3, null, 4, 1, 5],
-      say: 'Chòm sao Thiên Nga! Trông như con chim thiên nga đang dang cánh bay trên bầu trời.',
+    { id: 'swan', name: L('Thiên Nga', 'Swan'), pts: [[500, 100], [500, 230], [500, 350], [500, 490], [300, 180], [700, 180]], seq: [0, 1, 2, 3, null, 4, 1, 5],
+      say: L('Chòm sao Thiên Nga! Trông như con chim thiên nga đang dang cánh bay trên bầu trời.', 'The Swan! It looks like a swan spreading its wings and flying across the sky.'),
       pic: `<g fill="#cfe0ff" opacity=".45"><path d="M500 230 Q400 120 280 170 Q360 200 420 250 Q460 260 500 240 Z"/><path d="M500 230 Q600 120 720 170 Q640 200 580 250 Q540 260 500 240 Z"/><ellipse cx="500" cy="250" rx="40" ry="70"/><path d="M480 110 L500 80 L520 110 Z"/></g><circle cx="500" cy="500" r="20" fill="#cfe0ff" opacity=".5"/><path d="M515 505 L545 512 L515 518 Z" fill="#ffc63d" opacity=".8"/>` },
-    { id: 'orion', name: 'Thợ Săn', pts: [[380, 150], [610, 170], [450, 315], [500, 330], [550, 345], [640, 490], [400, 480]], seq: [0, 1, 4, 5, 6, 2, 0, null, 2, 3, 4],
-      say: 'Chòm sao Thợ Săn! Ba ngôi sao thẳng hàng ở giữa là cái thắt lưng của chú thợ săn.',
+    { id: 'orion', name: L('Thợ Săn', 'Hunter'), pts: [[380, 150], [610, 170], [450, 315], [500, 330], [550, 345], [640, 490], [400, 480]], seq: [0, 1, 4, 5, 6, 2, 0, null, 2, 3, 4],
+      say: L('Chòm sao Thợ Săn! Ba ngôi sao thẳng hàng ở giữa là cái thắt lưng của chú thợ săn.', 'The Hunter, called Orion! The three stars in a row in the middle are the hunter\'s belt.'),
       pic: `<circle cx="495" cy="95" r="34" fill="#cfe0ff" opacity=".45"/><path d="M300 110 Q250 230 300 340" stroke="#ffd27a" stroke-width="7" fill="none" opacity=".7"/><path d="M300 110 L300 340" stroke="#ffd27a" stroke-width="2" opacity=".7"/><path d="M380 150 L310 220" stroke="#cfe0ff" stroke-width="14" opacity=".45" stroke-linecap="round"/><path d="M610 170 L690 90" stroke="#cfe0ff" stroke-width="14" opacity=".45" stroke-linecap="round"/><path d="M690 90 L720 40" stroke="#c9a06a" stroke-width="18" opacity=".7" stroke-linecap="round"/>` },
-    { id: 'leo', name: 'Sư Tử', pts: [[380, 420], [370, 310], [420, 225], [500, 200], [555, 250], [610, 320], [790, 330], [650, 430]], seq: [0, 1, 2, 3, 4, null, 1, 5, 6, 7, 0],
-      say: 'Chòm sao Sư Tử! Phần cong cong như dấu hỏi là cái bờm của chú sư tử.',
+    { id: 'leo', name: L('Sư Tử', 'Lion'), pts: [[380, 420], [370, 310], [420, 225], [500, 200], [555, 250], [610, 320], [790, 330], [650, 430]], seq: [0, 1, 2, 3, 4, null, 1, 5, 6, 7, 0],
+      say: L('Chòm sao Sư Tử! Phần cong cong như dấu hỏi là cái bờm của chú sư tử.', 'The Lion! The curvy part that looks like a question mark is the lion\'s mane.'),
       pic: `<circle cx="455" cy="300" r="105" fill="#ffb84d" opacity=".35"/><ellipse cx="610" cy="380" rx="170" ry="60" fill="#ffd27a" opacity=".3"/><path d="M380 430 L370 520 M450 440 L455 525 M650 430 L650 520 M720 400 L740 510" stroke="#ffd27a" stroke-width="18" opacity=".35" stroke-linecap="round"/><path d="M790 330 Q860 280 850 220" stroke="#ffd27a" stroke-width="8" fill="none" opacity=".5"/><circle cx="850" cy="215" r="12" fill="#ffb84d" opacity=".6"/>` },
   ];
 
@@ -120,16 +120,16 @@
   const line = (stage, text = '') => { const d = el('div', 'say-line', text); stage.appendChild(d); return d; };
 
   KP.module({
-    id: 'space', title: 'Vũ Trụ', emoji: '🪐', col: 'night', desc: 'Hành tinh, Mặt Trăng, ngôi sao',
-    intro: 'Vũ trụ bao la! Mình cùng bay lên khám phá các hành tinh, Mặt Trăng và các vì sao nhé.',
+    id: 'space', title: L('Vũ Trụ', 'Space'), emoji: '🪐', col: 'night', desc: L('Hành tinh, Mặt Trăng, ngôi sao', 'Planets, the Moon and stars'),
+    intro: L('Vũ trụ bao la! Mình cùng bay lên khám phá các hành tinh, Mặt Trăng và các vì sao nhé.', 'Space is so big! Let\'s fly up and explore the planets, the Moon and the stars.'),
     cover: '<rect width="300" height="200" fill="#1c1f4a"/>' + [[30, 30], [270, 40], [60, 170], [250, 160], [150, 20], [200, 100], [20, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')
       + planet('saturn', 90, 80, 34, true) + planet('earth', 220, 130, 32, true) + planet('moon', 262, 70, 12) + rocketFull(160, 190, 0.32),
     items: [
-      { id: 'solar', title: 'Hệ Mặt Trời', emoji: '☀️', thumb: TH_BG + '<g fill="none" stroke="#ffffff30" stroke-width="1.5"><ellipse cx="100" cy="80" rx="45" ry="18"/><ellipse cx="100" cy="80" rx="70" ry="28"/><ellipse cx="100" cy="80" rx="92" ry="38"/></g>' + planet('sun', 100, 80, 18) + planet('earth', 55, 80, 8) + planet('saturn', 160, 100, 8) + planet('jupiter', 70, 110, 10), run: runSolar },
-      { id: 'daynight', title: 'Ngày và Đêm', emoji: '🌗', thumb: TH_BG + planet('sun', 30, 80, 22) + planet('earth', 125, 80, 48) + '<path d="M125 32 A48 48 0 0 1 125 128 Z" fill="#0b0d2a" opacity=".55"/>', run: runDayNight },
-      { id: 'moon', title: 'Mặt Trăng', emoji: '🌙', thumb: TH_BG + '<g transform="translate(100 80)"><circle r="52" fill="#2f3570"/><g fill="#fff4c2">' + moonLit(52, 0.18) + '</g></g>', run: runMoon },
-      { id: 'stars', title: 'Chòm Sao', emoji: '✨', thumb: TH_BG + '<g transform="scale(.26) translate(-60 -40)"><polyline points="170,170 280,190 380,235 470,300 500,420 670,430 700,300 470,300" fill="none" stroke="#ffe58a" stroke-width="10"/>' + CONS[0].pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="18" fill="#fff"/>`).join('') + '</g>', run: runStars },
-      { id: 'rocket', title: 'Phóng Tên Lửa', emoji: '🚀', thumb: TH_BG + '<g transform="rotate(25 100 80)">' + rocketFull(100, 150, 0.32) + '<path d="M90 152 Q100 185 110 152 Z" fill="#ffb03d"/></g>', run: runRocket },
+      { id: 'solar', title: L('Hệ Mặt Trời', 'Solar System'), emoji: '☀️', thumb: TH_BG + '<g fill="none" stroke="#ffffff30" stroke-width="1.5"><ellipse cx="100" cy="80" rx="45" ry="18"/><ellipse cx="100" cy="80" rx="70" ry="28"/><ellipse cx="100" cy="80" rx="92" ry="38"/></g>' + planet('sun', 100, 80, 18) + planet('earth', 55, 80, 8) + planet('saturn', 160, 100, 8) + planet('jupiter', 70, 110, 10), run: runSolar },
+      { id: 'daynight', title: L('Ngày và Đêm', 'Day and Night'), emoji: '🌗', thumb: TH_BG + planet('sun', 30, 80, 22) + planet('earth', 125, 80, 48) + '<path d="M125 32 A48 48 0 0 1 125 128 Z" fill="#0b0d2a" opacity=".55"/>', run: runDayNight },
+      { id: 'moon', title: L('Mặt Trăng', 'The Moon'), emoji: '🌙', thumb: TH_BG + '<g transform="translate(100 80)"><circle r="52" fill="#2f3570"/><g fill="#fff4c2">' + moonLit(52, 0.18) + '</g></g>', run: runMoon },
+      { id: 'stars', title: L('Chòm Sao', 'Constellations'), emoji: '✨', thumb: TH_BG + '<g transform="scale(.26) translate(-60 -40)"><polyline points="170,170 280,190 380,235 470,300 500,420 670,430 700,300 470,300" fill="none" stroke="#ffe58a" stroke-width="10"/>' + CONS[0].pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="18" fill="#fff"/>`).join('') + '</g>', run: runStars },
+      { id: 'rocket', title: L('Phóng Tên Lửa', 'Rocket Launch'), emoji: '🚀', thumb: TH_BG + '<g transform="rotate(25 100 80)">' + rocketFull(100, 150, 0.32) + '<path d="M90 152 Q100 185 110 152 Z" fill="#ffb03d"/></g>', run: runRocket },
     ],
   });
 
@@ -138,14 +138,14 @@
     const CX = 500, CY = 300, RY = 0.38;
     const plan = BODIES.filter(b => b.orbit);
     let h = ART.sky('space') + `<g fill="none" stroke="#ffffff26" stroke-width="2">${plan.map(b => `<ellipse cx="${CX}" cy="${CY}" rx="${b.orbit}" ry="${b.orbit * RY}"/>`).join('')}</g>`;
-    h += `<g class="pl" data-id="sun"><circle cx="${CX}" cy="${CY}" r="64" fill="transparent"/>${planet('sun', CX, CY, 44, true)}<text x="${CX}" y="${CY + 70}" text-anchor="middle" font-size="18" font-weight="800" fill="#ffe58a">Mặt Trời</text></g>`;
+    h += `<g class="pl" data-id="sun"><circle cx="${CX}" cy="${CY}" r="64" fill="transparent"/>${planet('sun', CX, CY, 44, true)}<text x="${CX}" y="${CY + 70}" text-anchor="middle" font-size="18" font-weight="800" fill="#ffe58a">${L('Mặt Trời', 'Sun')}</text></g>`;
     plan.forEach(b => {
       h += `<g class="pl" data-id="${b.id}" transform="translate(${CX + b.orbit} ${CY})"><circle r="${Math.max(b.r + 14, 30)}" fill="transparent"/>${planet(b.id, 0, 0, b.r)}`
         + (b.id === 'earth' ? `<g class="moonorb"><g class="pl" data-id="moon"><circle r="16" fill="transparent"/>${planet('moon', 0, 0, 5)}</g></g>` : '')
         + `<text y="${b.r + (b.id === 'saturn' ? 22 : 20)}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" opacity=".85">${b.name}</text></g>`;
     });
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Chạm vào Mặt Trời hoặc một hành tinh nhé!');
+    const ln = line(stage, L('👆 Chạm vào Mặt Trời hoặc một hành tinh nhé!', '👆 Tap the Sun or a planet!'));
     const ang = {}; plan.forEach((b, i) => ang[b.id] = i * 1.7 + 0.4);
     let moonA = 0, paused = false, last = performance.now(), raf;
     const nodes = {}; K.$$('g.pl', s).forEach(g => nodes[g.dataset.id] = g);
@@ -171,11 +171,11 @@
       ln.textContent = `⭐ ${seen.size}/6 — ${b.name}`;
       K.card({ title: b.name, art: cardArt(b), facts: b.facts, col: 'night', onClose: () => {
         paused = false;
-        if (seen.size >= 6 && !won) { won = true; K.later(() => K.win('Bé biết nhiều hành tinh quá!'), 300); }
-        else if (!won) ln.textContent = `⭐ ${seen.size}/6 — chạm thêm hành tinh khác nhé!`;
+        if (seen.size >= 6 && !won) { won = true; K.later(() => K.win(L('Bé biết nhiều hành tinh quá!', 'You know so many planets!')), 300); }
+        else if (!won) ln.textContent = L(`⭐ ${seen.size}/6 — chạm thêm hành tinh khác nhé!`, `⭐ ${seen.size}/6 — tap another planet!`);
       } });
     }));
-    K.say('Đây là hệ Mặt Trời. Tám hành tinh chạy vòng quanh Mặt Trời. Con chạm vào một hành tinh nhé!');
+    K.say(L('Đây là hệ Mặt Trời. Tám hành tinh chạy vòng quanh Mặt Trời. Con chạm vào một hành tinh nhé!', 'This is our Solar System. Eight planets travel around the Sun. Tap a planet!'));
   }
 
   /* ================= 2. Ngày và Đêm ================= */
@@ -185,7 +185,7 @@
     const insetDay = `<g id="iDay"><rect x="24" y="16" width="230" height="150" rx="18" fill="#8fd3ff"/>${ART.sun(196, 66, 26).replace(/spin-slow/, '')}${ART.cloud(90, 70, 0.55, '')}<path d="M24 140 Q140 120 254 140 V166 H24 Z" fill="#7ccf5a"/></g>`;
     const insetNight = `<g id="iNight" opacity="0"><rect x="24" y="16" width="230" height="150" rx="18" fill="#1c1f4a"/>${[[60, 40], [110, 70], [150, 34], [220, 110], [80, 110], [180, 80]].map(([x, y]) => ART.star(x, y, 6, '#fff6b0')).join('')}<circle cx="200" cy="56" r="22" fill="#fff4c2"/><circle cx="212" cy="48" r="20" fill="#1c1f4a"/><path d="M24 140 Q140 120 254 140 V166 H24 Z" fill="#2f5a3a"/></g>`;
     const h = ART.sky('space')
-      + `<g data-say="Mặt Trời đứng yên một chỗ và chiếu sáng. Trái Đất thì quay tròn.">${planet('sun', 90, cy, 95, true)}</g>`
+      + `<g data-say="${L('Mặt Trời đứng yên một chỗ và chiếu sáng. Trái Đất thì quay tròn.', 'The Sun stays in one place and shines. The Earth spins around.')}">${planet('sun', 90, cy, 95, true)}</g>`
       + `<path d="M150 ${cy - 80} L${cx} ${cy - R} L${cx} ${cy + R} L150 ${cy + 80} Z" fill="#ffe58a" opacity=".12"/>`
       + `<defs><clipPath id="${cid}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`
       + `<g id="earth" transform="rotate(0 ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#3d8bff"/><g clip-path="url(#${cid})" fill="#5ec46a">
@@ -194,10 +194,10 @@
           ${ART.tree(cx + 70, cy - R + 26, 0.28)}${ART.house(cx - 62, cy - R + 18, 0.3)}</g>`
       + `<path d="M${cx} ${cy - R} A${R} ${R} 0 0 1 ${cx} ${cy + R} Z" fill="#0b0d2a" opacity=".6" pointer-events="none"/>`
       + `<g id="girl" transform="rotate(0 ${cx} ${cy})"><g id="girlIn">${ART.person({ x: cx, y: cy - R + 8, s: 0.42, hair: 'pigtails', top: '#ff8fc0', style: 'dress', arms: 'wave' })}</g></g>`
-      + insetDay + insetNight + `<text x="139" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">Bé nhìn thấy:</text>`;
+      + insetDay + insetNight + `<text x="139" y="190" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">${L('Bé nhìn thấy:', 'She can see:')}</text>`;
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Kéo vòng tròn để quay Trái Đất');
-    const tb = el('div', 'toolbar'); tb.innerHTML = '<button class="chip spin">🔄 Tự quay</button>'; stage.appendChild(tb);
+    const ln = line(stage, L('👆 Kéo vòng tròn để quay Trái Đất', '👆 Drag in a circle to spin the Earth'));
+    const tb = el('div', 'toolbar'); tb.innerHTML = `<button class="chip spin">🔄 ${L('Tự quay', 'Auto spin')}</button>`; stage.appendChild(tb);
     const earth = K.$('#earth', s), girl = K.$('#girl', s), gIn = K.$('#girlIn', s), iDay = K.$('#iDay', s), iNight = K.$('#iNight', s);
     let th = -70, auto = false, state = 'day', dayN = 1, nightN = 0, won = false, drag = null, raf, last = performance.now();
     function apply() {
@@ -210,11 +210,11 @@
         state = ns;
         iDay.setAttribute('opacity', state === 'day' ? 1 : 0); iNight.setAttribute('opacity', state === 'night' ? 1 : 0);
         gIn.style.opacity = state === 'night' ? 0.6 : 1;
-        if (state === 'day') { dayN++; K.sfx.good(); ln.textContent = '☀️ Ban ngày'; K.say('Bé quay về phía Mặt Trời. Trời sáng rồi! Ban ngày.'); }
-        else { nightN++; K.sfx.magic(); ln.textContent = '🌙 Ban đêm'; K.say('Bé quay ra xa Mặt Trời. Trời tối rồi! Ban đêm có trăng và sao.'); }
+        if (state === 'day') { dayN++; K.sfx.good(); ln.textContent = L('☀️ Ban ngày', '☀️ Daytime'); K.say(L('Bé quay về phía Mặt Trời. Trời sáng rồi! Ban ngày.', 'She is facing the Sun. It is bright! It is daytime.')); }
+        else { nightN++; K.sfx.magic(); ln.textContent = L('🌙 Ban đêm', '🌙 Nighttime'); K.say(L('Bé quay ra xa Mặt Trời. Trời tối rồi! Ban đêm có trăng và sao.', 'She is facing away from the Sun. It is dark! At night we see the Moon and stars.')); }
         if (dayN >= 2 && nightN >= 2 && !won && state === 'day') {
           won = true; auto = false;
-          K.later(() => K.say('Trái Đất quay một vòng là hết một ngày và một đêm đó con!', { onend: () => K.win('Bé hiểu vì sao có ngày và đêm rồi!') }), 2600);
+          K.later(() => K.say(L('Trái Đất quay một vòng là hết một ngày và một đêm đó con!', 'When the Earth spins around once, that is one day and one night!'), { onend: () => K.win(L('Bé hiểu vì sao có ngày và đêm rồi!', 'Now you know why we have day and night!')) }), 2600);
         }
       }
     }
@@ -235,31 +235,31 @@
     K.tap(sp, () => { auto = !auto; sp.classList.toggle('on', auto); K.sfx.tap(); });
     K.sayables(s);
     apply();
-    K.say('Trái Đất luôn quay tròn như con quay. Con kéo để quay Trái Đất, xem bạn nhỏ thấy ngày hay đêm nhé!');
+    K.say(L('Trái Đất luôn quay tròn như con quay. Con kéo để quay Trái Đất, xem bạn nhỏ thấy ngày hay đêm nhé!', 'The Earth is always spinning, like a top. Drag to spin the Earth, and see if the little girl has day or night!'));
   }
 
   /* ================= 3. Mặt Trăng ================= */
   function runMoon(stage, K) {
     const PH = [
-      { n: 'Trăng non', t: 'Trăng non. Mặt Trăng trốn đi, mình gần như không thấy.' },
-      { n: 'Trăng lưỡi liềm', t: 'Trăng lưỡi liềm. Cong cong như quả chuối.' },
-      { n: 'Trăng bán nguyệt', t: 'Trăng bán nguyệt. Sáng một nửa hình tròn.' },
-      { n: 'Trăng gần tròn', t: 'Trăng gần tròn. Mỗi đêm trăng lớn thêm một chút.' },
-      { n: 'Trăng tròn', t: 'Trăng tròn! Đêm rằm, trăng tròn vành vạnh. Mặt Trăng không tự sáng đâu, nó mượn ánh sáng của Mặt Trời đó con.' },
-      { n: 'Trăng khuyết dần', t: 'Trăng bắt đầu khuyết dần, nhỏ lại.' },
-      { n: 'Trăng bán nguyệt', t: 'Lại bán nguyệt, sáng nửa bên kia.' },
-      { n: 'Trăng lưỡi liềm cuối tháng', t: 'Trăng lưỡi liềm cuối tháng. Sắp trốn đi rồi.' },
+      { n: L('Trăng non', 'New Moon'), t: L('Trăng non. Mặt Trăng trốn đi, mình gần như không thấy.', 'New Moon. The Moon is hiding. We can hardly see it.') },
+      { n: L('Trăng lưỡi liềm', 'Crescent Moon'), t: L('Trăng lưỡi liềm. Cong cong như quả chuối.', 'Crescent Moon. It is curvy, like a banana.') },
+      { n: L('Trăng bán nguyệt', 'Half Moon'), t: L('Trăng bán nguyệt. Sáng một nửa hình tròn.', 'Half Moon. Half of the circle is bright.') },
+      { n: L('Trăng gần tròn', 'Almost Full'), t: L('Trăng gần tròn. Mỗi đêm trăng lớn thêm một chút.', 'Almost full. Every night the Moon grows a little bigger.') },
+      { n: L('Trăng tròn', 'Full Moon'), t: L('Trăng tròn! Đêm rằm, trăng tròn vành vạnh. Mặt Trăng không tự sáng đâu, nó mượn ánh sáng của Mặt Trời đó con.', 'Full Moon! It is big and round. The Moon does not make its own light. It borrows light from the Sun.') },
+      { n: L('Trăng khuyết dần', 'Shrinking Moon'), t: L('Trăng bắt đầu khuyết dần, nhỏ lại.', 'Now the Moon starts to shrink, little by little.') },
+      { n: L('Trăng bán nguyệt', 'Half Moon'), t: L('Lại bán nguyệt, sáng nửa bên kia.', 'Half Moon again. Now the other half is bright.') },
+      { n: L('Trăng lưỡi liềm cuối tháng', 'Last Crescent'), t: L('Trăng lưỡi liềm cuối tháng. Sắp trốn đi rồi.', 'The last crescent. The Moon is about to hide again.') },
     ];
     const MX = 330, MY = 290, MR = 175, EX = 770, EY = 300, OR = 125;
     const h = ART.sky('night')
       + `<g id="bigMoon" transform="translate(${MX} ${MY})"><circle r="${MR + 18}" fill="transparent"/><circle r="${MR}" fill="#2a2f5e" stroke="#ffffff22" stroke-width="3"/><g id="lit" fill="#fff4c2"></g>${craters(MR)}</g>`
       + `<g opacity=".95"><rect x="600" y="120" width="380" height="360" rx="26" fill="#ffffff10" stroke="#ffffff30" stroke-width="2"/>
          <circle cx="${EX}" cy="${EY}" r="${OR}" fill="none" stroke="#ffffff40" stroke-width="2" stroke-dasharray="8 8"/>
-         ${planet('earth', EX, EY, 30, true)}<g data-say="Ánh sáng Mặt Trời chiếu tới từ phía này.">${planet('sun', 975, EY, 34)}<path d="M930 ${EY - 60} l-30 0 M930 ${EY} l-30 0 M930 ${EY + 60} l-30 0" stroke="#ffe58a" stroke-width="5" stroke-linecap="round"/></g>
-         <g id="mini"></g><text x="790" y="460" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" opacity=".8">Mặt Trăng đi quanh Trái Đất</text></g>`;
+         ${planet('earth', EX, EY, 30, true)}<g data-say="${L('Ánh sáng Mặt Trời chiếu tới từ phía này.', 'Sunlight shines in from this side.')}">${planet('sun', 975, EY, 34)}<path d="M930 ${EY - 60} l-30 0 M930 ${EY} l-30 0 M930 ${EY + 60} l-30 0" stroke="#ffe58a" stroke-width="5" stroke-linecap="round"/></g>
+         <g id="mini"></g><text x="790" y="460" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" opacity=".8">${L('Mặt Trăng đi quanh Trái Đất', 'The Moon goes around the Earth')}</text></g>`;
     const s = K.svg(stage, h);
     const ln = line(stage);
-    const tb = el('div', 'toolbar'); tb.innerHTML = '<button class="chip next">▶ Đêm tiếp theo</button><button class="chip info">💡 Mặt Trăng</button>'; stage.appendChild(tb);
+    const tb = el('div', 'toolbar'); tb.innerHTML = `<button class="chip next">▶ ${L('Đêm tiếp theo', 'Next night')}</button><button class="chip info">💡 ${L('Mặt Trăng', 'The Moon')}</button>`; stage.appendChild(tb);
     const lit = K.$('#lit', s), mini = K.$('#mini', s);
     let i = 0, steps = 0, won = false;
     function show() {
@@ -274,16 +274,16 @@
       K.sfx.tick(i + 3); i = (i + 1) % 8; steps++; show();
       if (i === 0 && steps >= 8) {
         won = true;
-        K.say('Hết một vòng rồi! Mặt Trăng đổi hình đủ một vòng trong khoảng một tháng.', { onend: () => K.win('Bé biết Mặt Trăng đổi hình rồi!') });
+        K.say(L('Hết một vòng rồi! Mặt Trăng đổi hình đủ một vòng trong khoảng một tháng.', 'That is the whole circle! The Moon goes through all its shapes in about one month.'), { onend: () => K.win(L('Bé biết Mặt Trăng đổi hình rồi!', 'You know how the Moon changes shape!')) });
       } else K.say(PH[i].t);
     }
     K.tap(K.$('#bigMoon', s), next);
     K.tap(K.$('.next', tb), next);
-    K.tap(K.$('.info', tb), () => K.card({ title: 'Mặt Trăng', col: 'night', facts: ['Mặt Trăng là bạn đồng hành của Trái Đất.', 'Mặt Trăng không tự sáng, nó mượn ánh sáng Mặt Trời.', 'Đã có những phi hành gia đi bộ trên Mặt Trăng rồi đó!', 'Trên Mặt Trăng con nhảy cao gấp sáu lần ở nhà.'],
+    K.tap(K.$('.info', tb), () => K.card({ title: L('Mặt Trăng', 'The Moon'), col: 'night', facts: [L('Mặt Trăng là bạn đồng hành của Trái Đất.', 'The Moon is Earth\'s travel buddy.'), L('Mặt Trăng không tự sáng, nó mượn ánh sáng Mặt Trời.', 'The Moon does not make its own light. It borrows light from the Sun.'), L('Đã có những phi hành gia đi bộ trên Mặt Trăng rồi đó!', 'Astronauts have really walked on the Moon!'), L('Trên Mặt Trăng con nhảy cao gấp sáu lần ở nhà.', 'On the Moon, you could jump six times higher than at home.')],
       art: ART.sky('space', 400, 300) + '<path d="M0 230 Q200 200 400 230 V300 H0 Z" fill="#cfcabd"/><g fill="#b5afa1"><ellipse cx="80" cy="260" rx="26" ry="8"/><ellipse cx="300" cy="270" rx="34" ry="9"/></g>' + astronaut(200, 190, 0.85) + '<path d="M290 230 V140" stroke="#ccc" stroke-width="4"/><rect x="290" y="140" width="50" height="32" fill="#e85d5d"/>' + planet('earth', 330, 60, 26) }));
     K.sayables(s);
     show();
-    K.say('Mỗi đêm Mặt Trăng lại đổi hình. Con chạm vào Mặt Trăng để xem đêm tiếp theo nhé! ' + PH[0].t);
+    K.say(L('Mỗi đêm Mặt Trăng lại đổi hình. Con chạm vào Mặt Trăng để xem đêm tiếp theo nhé! ', 'Every night the Moon changes shape. Tap the Moon to see the next night! ') + PH[0].t);
   }
 
   /* ================= 4. Chòm sao ================= */
@@ -302,8 +302,8 @@
         + c.pts.map(([x, y], j) => `<g class="sp-st" data-j="${j}"><circle cx="${x}" cy="${y}" r="38" fill="transparent"/><circle cx="${x}" cy="${y}" r="16" fill="#fff6c8" opacity=".25"/><circle cx="${x}" cy="${y}" r="9" fill="#fff"/><text x="${x + 18}" y="${y - 16}" font-size="22" font-weight="900" fill="#ffe58a">${order.indexOf(j) + 1}</text></g>`).join('');
       K.$$('.sp-st', box).forEach(g => K.tap(g, () => hit(+g.dataset.j)));
       ring();
-      ln.textContent = `✨ Chòm sao ${c.name}: nối các ngôi sao theo số nhé!`;
-      K.say(`Chòm sao ${c.name}. Con chạm vào các ngôi sao theo thứ tự, bắt đầu từ ngôi sao số một nhé.`);
+      ln.textContent = L(`✨ Chòm sao ${c.name}: nối các ngôi sao theo số nhé!`, `✨ The ${c.name}: connect the stars in number order!`);
+      K.say(L(`Chòm sao ${c.name}. Con chạm vào các ngôi sao theo thứ tự, bắt đầu từ ngôi sao số một nhé.`, `The ${c.name}. Tap the stars in order. Start with star number one!`));
     }
     function target() { const c = CONS[cur]; while (step < c.seq.length && c.seq[step] == null) step++; return c.seq[step]; }
     function ring() {
@@ -327,9 +327,9 @@
         K.later(() => {
           K.$('.sp-pic', box).classList.add('on'); K.sfx.magic(); done.add(cur);
           K.$$('.chip', tb)[cur].textContent = '⭐ ' + c.name;
-          ln.textContent = `⭐ Chòm sao ${c.name}!`;
+          ln.textContent = L(`⭐ Chòm sao ${c.name}!`, `⭐ The ${c.name}!`);
           K.say(c.say, { onend: () => {
-            if (done.size >= 3 && !won) { won = true; K.win('Bé là nhà thiên văn nhí!'); return; }
+            if (done.size >= 3 && !won) { won = true; K.win(L('Bé là nhà thiên văn nhí!', 'You are a little astronomer!')); return; }
             if (won) return;
             const nx = CONS.findIndex((_, q) => !done.has(q));
             if (nx >= 0) K.later(() => load(nx), 900);
@@ -346,7 +346,7 @@
     const RX = 660, RY = 545;
     const TRAY = { body: [115, 330], nose: [255, 150], fins: [255, 330], engine: [255, 480] };
     const CEN = { body: [0, -185], nose: [0, -350], fins: [0, -80], engine: [0, -40] };
-    const NAME = { body: 'Thân tên lửa', nose: 'Mũi tên lửa', fins: 'Cánh tên lửa', engine: 'Động cơ' };
+    const NAME = { body: L('Thân tên lửa', 'Rocket body'), nose: L('Mũi tên lửa', 'Rocket nose'), fins: L('Cánh tên lửa', 'Rocket fins'), engine: L('Động cơ', 'Engine') };
     const order = ['fins', 'engine', 'body', 'nose'];
     const G = 'fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"';
     const ghost = `<path ${G} d="M-44 -150 L-94 -60 L-94 -10 L-44 -50 M44 -150 L94 -60 L94 -10 L44 -50"/><path ${G} d="M-30 -72 L30 -72 L42 0 L-42 0 Z"/><rect ${G} x="-46" y="-300" width="92" height="230" rx="30"/><path ${G} d="M-46 -296 Q-42 -362 0 -404 Q42 -362 46 -296 Z"/>`;
@@ -355,14 +355,14 @@
     const h = ART.sky('day')
       + `<rect id="spaceBg" width="1000" height="600" fill="#0b0d2a" opacity="0"/><g id="stars" opacity="0">${stars}</g>`
       + `<g id="world">${clouds}${ART.ground(470)}<rect x="${RX - 110}" y="${RY - 6}" width="220" height="30" rx="6" fill="#7d8796"/><path d="M${RX + 120} ${RY} V${RY - 380} M${RX + 120} ${RY - 300} H${RX + 60}" stroke="#a3abba" stroke-width="12"/>
-          <g id="tray"><rect x="30" y="40" width="330" height="540" rx="26" fill="#ffffffcc"/><text x="195" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#3a2d5f">Kéo vào đúng chỗ</text></g>
+          <g id="tray"><rect x="30" y="40" width="330" height="540" rx="26" fill="#ffffffcc"/><text x="195" y="78" text-anchor="middle" font-size="22" font-weight="900" fill="#3a2d5f">${L('Kéo vào đúng chỗ', 'Drag to the right spot')}</text></g>
           <g id="ghost" transform="translate(${RX} ${RY})" opacity=".8">${ghost}</g><g id="smoke"></g></g>`
       + `<g id="rk"><g id="flame" transform="translate(${RX} ${RY})" opacity="0"><g class="sp-flick"><path d="M-34 0 Q0 150 34 0 Z" fill="#ff8a3d"/><path d="M-20 0 Q0 100 20 0 Z" fill="#ffd84a"/></g></g>`
       + order.map(k => `<g class="part" data-k="${k}" transform="translate(${TRAY[k][0] - CEN[k][0]} ${TRAY[k][1] - CEN[k][1]})">${k === 'fins' ? '<rect x="-94" y="-150" width="188" height="146" fill="transparent"/>' : ''}${rocketParts[k]}</g>`).join('') + '</g>'
       + `<g id="astro" opacity="0">${astronaut(0, 0, 0.9)}</g><text id="count" x="905" y="330" text-anchor="middle" font-size="160" font-weight="900" fill="#fff" stroke="#3a2d5f" stroke-width="6" paint-order="stroke"></text>`;
     const s = K.svg(stage, h);
-    const ln = line(stage, '👆 Kéo các phần ráp thành tên lửa');
-    const tb = el('div', 'toolbar'); tb.innerHTML = '<button class="btn col-coral go" style="display:none">⏱️ Đếm ngược</button>'; stage.appendChild(tb);
+    const ln = line(stage, L('👆 Kéo các phần ráp thành tên lửa', '👆 Drag the parts to build the rocket'));
+    const tb = el('div', 'toolbar'); tb.innerHTML = `<button class="btn col-coral go" style="display:none">⏱️ ${L('Đếm ngược', 'Countdown')}</button>`; stage.appendChild(tb);
     let placed = 0;
     K.$$('.part', s).forEach(g => {
       const k = g.dataset.k;
@@ -371,20 +371,20 @@
         onDrop: (x, y) => {
           if (Math.hypot(x - RX, y - RY) < 100) {
             d.set(RX, RY); g.dataset.locked = 1; g.style.cursor = 'default'; placed++; K.sfx.good();
-            if (placed === 4) { K.$('#ghost', s).setAttribute('opacity', 0); K.$('.go', tb).style.display = ''; ln.textContent = '🚀 Tên lửa sẵn sàng!'; K.say('Tên lửa ráp xong rồi! Bấm nút đếm ngược nào!'); }
+            if (placed === 4) { K.$('#ghost', s).setAttribute('opacity', 0); K.$('.go', tb).style.display = ''; ln.textContent = L('🚀 Tên lửa sẵn sàng!', '🚀 The rocket is ready!'); K.say(L('Tên lửa ráp xong rồi! Bấm nút đếm ngược nào!', 'The rocket is built! Press the countdown button!')); }
             return true;
           }
           K.sfx.oops(); return false;
         },
       });
     });
-    const NUM = ['', 'Một', 'Hai', 'Ba', 'Bốn', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười'];
+    const NUM = L(['', 'Một', 'Hai', 'Ba', 'Bốn', 'Năm', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Mười'], ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']);
     const cnt = K.$('#count', s);
     K.tap(K.$('.go', tb), () => {
       K.$('.go', tb).style.display = 'none'; K.$('#tray', s).setAttribute('opacity', 0);
       let n = 10;
       const tick = () => {
-        if (n === 0) { cnt.textContent = 'Phóng!'; cnt.setAttribute('font-size', 110); K.say('Phóng!'); launch(); return; }
+        if (n === 0) { cnt.textContent = L('Phóng!', 'Liftoff!'); cnt.setAttribute('font-size', L(110, 90)); K.say(L('Phóng!', 'Liftoff!')); launch(); return; }
         cnt.textContent = n; cnt.classList.remove('sp-count'); void cnt.getBBox(); cnt.classList.add('sp-count');
         K.sfx.tick(10 - n); K.say(NUM[n], { rate: 1.1 }); n--; K.later(tick, 850);
       };
@@ -406,8 +406,8 @@
         if (t > 5 && !astroShown) {
           astroShown = true; astro.setAttribute('opacity', 1);
           K.sfx.magic();
-          K.sayQ(['Tên lửa bay vào vũ trụ rồi!', 'Người bay vào vũ trụ gọi là phi hành gia.', 'Phi hành gia mặc bộ đồ đặc biệt và đội mũ kính để thở được.', 'Trong vũ trụ, mọi thứ đều bay lơ lửng!'], () => K.win('Phi hành gia nhí giỏi quá!'));
-          ln.textContent = '👩‍🚀 Xin chào vũ trụ!';
+          K.sayQ(L(['Tên lửa bay vào vũ trụ rồi!', 'Người bay vào vũ trụ gọi là phi hành gia.', 'Phi hành gia mặc bộ đồ đặc biệt và đội mũ kính để thở được.', 'Trong vũ trụ, mọi thứ đều bay lơ lửng!'], ['The rocket is in space!', 'People who fly into space are called astronauts.', 'Astronauts wear special suits and helmets so they can breathe.', 'In space, everything floats!']), () => K.win(L('Phi hành gia nhí giỏi quá!', 'Great job, little astronaut!')));
+          ln.textContent = L('👩‍🚀 Xin chào vũ trụ!', '👩‍🚀 Hello, space!');
         }
         if (astroShown) { const a = Math.min(1, (t - 5) / 2); astro.setAttribute('transform', `translate(${(1100 - a * 240).toFixed(1)} ${(240 + Math.sin(t * 1.5) * 10).toFixed(1)})`); }
         if (t < 30) raf = requestAnimationFrame(frame);
@@ -415,6 +415,6 @@
       raf = requestAnimationFrame(frame);
       K.onLeave(() => cancelAnimationFrame(raf));
     }
-    K.say('Mình cùng ráp tên lửa nhé! Con kéo mũi, thân, cánh và động cơ vào đúng chỗ.');
+    K.say(L('Mình cùng ráp tên lửa nhé! Con kéo mũi, thân, cánh và động cơ vào đúng chỗ.', 'Let\'s build a rocket! Drag the nose, the body, the fins and the engine to the right spots.'));
   }
 })();

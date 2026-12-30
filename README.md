@@ -12,12 +12,16 @@ Nghe là chính (giọng tiếng Việt của iPad), chữ ngắn, chạm vào n
 | 🎋 Cổ Tích Việt Nam | Cây tre trăm đốt, Thánh Gióng, Sơn Tinh Thủy Tinh, Sự tích dưa hấu, Tấm Cám, Ăn khế trả vàng, Con Rồng cháu Tiên |
 
 - Mỗi bài xong được 1 hình dán trong "📒 Hình dán của bé".
+- **Song ngữ 🇻🇳 / 🇬🇧**: chạm lá cờ ở góc trái trang chủ (hoặc trong ⚙️) để đổi ngôn ngữ — chữ, giọng đọc, lời nhân vật đều đổi. Hình dán giữ nguyên.
 - Phụ huynh: giữ ⚙️ 1 giây để đổi tên bé, giọng đọc, tốc độ đọc.
 
 ## Cấu trúc
 - `art.js` — thư viện hình SVG (người, con vật, cảnh vật) dùng chung
 - `app.js` — điều hướng, giọng đọc, âm thanh, thẻ thông tin, trình kể chuyện, kéo-thả, hình dán
 - `space.js`, `body.js`, `scientists.js`, `tales.js` — mỗi file đăng ký 1 chủ đề bằng `KP.module({...})`
+
+## Thêm chữ mới
+Mọi chuỗi hiển thị/đọc viết dạng `L('tiếng Việt', 'English')` (hàm toàn cục trong `app.js`).
 
 ## Chạy thử
 ```
