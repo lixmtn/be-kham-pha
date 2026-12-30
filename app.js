@@ -1,0 +1,387 @@
+'use strict';
+/* Bé Khám Phá — khoa học + nhà khoa học + cổ tích Việt Nam cho bé 4–5 tuổi.
+   Vanilla JS, offline, giọng đọc = speechSynthesis tiếng Việt của iPad.
+   Mỗi chủ đề (space.js, body.js, scientists.js, tales.js) gọi KP.module({...}) để đăng ký. */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+const KP = (() => {
+  const app = $('#app'), fx = $('#fx');
+
+  /* ---------------- state ---------------- */
+  const KEY = 'be-kham-pha-v1';
+  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '' };
+  let S;
+  try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = structuredClone(DEFAULT); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+  /* ---------------- timers (dọn khi đổi màn) ---------------- */
+  let timers = [], cleanups = [];
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  const every = (fn, ms) => { const t = setInterval(fn, ms); timers.push(t); return t; };
+  const onLeave = fn => cleanups.push(fn);
+  function clearScreen() {
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); }); timers = [];
+    cleanups.forEach(f => { try { f(); } catch {} }); cleanups = [];
+    stopVoice();
+  }
+
+  /* ---------------- giọng đọc ---------------- */
+  let viVoice = null, viVoices = [], lastSaid = '', qToken = 0;
+  const voiceScore = v => (/premium/i.test(v.voiceURI + v.name) ? 100 : /enhanced|natural|neural/i.test(v.voiceURI + v.name) ? 60 : 0) + (/Linh/i.test(v.name) ? 5 : 0);
+  function loadVoice() {
+    viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a));
+    viVoice = viVoices.find(v => v.voiceURI === S.voice) || viVoices[0] || null;
+  }
+  if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+  function stopVoice() { qToken++; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  /** say(text, {rate, pitch, onend}) — đọc 1 câu (ngắt câu đang đọc) */
+  function say(text, o = {}) {
+    if (!text) return;
+    lastSaid = text;
+    const tok = ++qToken;
+    if (!('speechSynthesis' in window)) { if (o.onend) later(o.onend, 400 + text.length * 55); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (viVoice) u.voice = viVoice;
+    u.lang = 'vi-VN';
+    u.rate = (o.rate || 0.92) * S.rate;
+    u.pitch = o.pitch || 1.12;
+    let fired = false;
+    const end = () => { if (fired || tok !== qToken) return; fired = true; o.onend && o.onend(); };
+    u.onend = end; u.onerror = end;
+    // iPad đôi khi không bắn onend → dự phòng theo độ dài câu
+    if (o.onend) later(() => { if (!speechSynthesis.speaking) end(); }, 1500 + text.length * 90);
+    speechSynthesis.speak(u);
+  }
+  /** sayQ([câu1, câu2], onend) — đọc lần lượt nhiều câu */
+  function sayQ(list, onend) {
+    list = list.filter(Boolean);
+    const step = i => i >= list.length ? (onend && onend()) : say(list[i], { onend: () => step(i + 1) });
+    step(0);
+  }
+
+  /* ---------------- âm thanh ---------------- */
+  let actx;
+  function tone(freqs, dur = 0.12, type = 'sine', vol = 0.18) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      let t = actx.currentTime;
+      freqs.forEach(f => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur * 1.8);
+        o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur * 2);
+        t += dur;
+      });
+    } catch {}
+  }
+  function noise(dur = 0.4, vol = 0.12, freq = 800) { // tiếng nước / gió
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const n = actx.sampleRate * dur, buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+      f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol;
+      src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
+    } catch {}
+  }
+  const sfx = {
+    tap: () => tone([620 + rnd(160)], 0.05, 'triangle', 0.12),
+    good: () => tone([660, 880, 1175], 0.09),
+    oops: () => tone([300, 240], 0.1, 'sine', 0.1),
+    whoosh: () => noise(0.35, 0.1, 1400),
+    splash: () => noise(0.6, 0.18, 900),
+    boing: () => tone([200, 320, 480], 0.06, 'sine', 0.16),
+    thump: () => tone([70, 55], 0.08, 'sine', 0.4),
+    magic: () => tone([784, 988, 1175, 1568, 1976], 0.07, 'sine', 0.12),
+    pop: () => tone([440 + rnd(300)], 0.04, 'square', 0.06),
+    win: () => tone([523, 659, 784, 1047, 1319], 0.1, 'triangle', 0.16),
+    tick: n => tone([392 * Math.pow(2, (n % 12) / 12)], 0.07, 'triangle', 0.13),
+  };
+
+  /* ---------------- hiệu ứng ---------------- */
+  function confetti(n = 40) {
+    const box = el('div', 'conf');
+    const cols = ['#ff7a6b', '#ffc63d', '#3fcf9e', '#4fa3ff', '#9a7bff', '#ff8fc0'];
+    for (let i = 0; i < n; i++) {
+      const p = el('i'); p.style.left = rnd(100) + '%'; p.style.background = pick(cols);
+      p.style.animationDelay = (Math.random() * 0.5) + 's'; p.style.animationDuration = (1.6 + Math.random()) + 's';
+      p.style.transform = `rotate(${rnd(360)}deg)`; box.appendChild(p);
+    }
+    fx.appendChild(box); setTimeout(() => box.remove(), 3200);
+  }
+  function toast(text, ms = 1600) { const t = el('div', 'toast', esc(text)); fx.appendChild(t); setTimeout(() => t.remove(), ms); }
+  function burst(x, y, emoji = '⭐', n = 6) { // bắn emoji tại toạ độ màn hình
+    for (let i = 0; i < n; i++) {
+      const e = el('div', 'burst', emoji); e.style.left = x + 'px'; e.style.top = y + 'px';
+      const a = Math.random() * Math.PI * 2, d = 50 + rnd(60);
+      e.style.setProperty('--dx', Math.cos(a) * d + 'px'); e.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      fx.appendChild(e); setTimeout(() => e.remove(), 900);
+    }
+  }
+  /** lắc nhẹ 1 phần tử. Phần tử SVG có thuộc tính transform thì lắc lớp <g> bên trong (CSS transform sẽ đè thuộc tính transform) */
+  function wiggle(node) {
+    if (!node) return;
+    let t = node;
+    if (node instanceof SVGElement && node.hasAttribute('transform')) {
+      t = node.querySelector(':scope > g.wigwrap');
+      if (!t) { t = document.createElementNS('http://www.w3.org/2000/svg', 'g'); t.setAttribute('class', 'wigwrap'); while (node.firstChild) t.appendChild(node.firstChild); node.appendChild(t); }
+    }
+    t.classList.remove('wig'); void t.getBoundingClientRect(); t.classList.add('wig');
+  }
+
+  /* ---------------- SVG helpers ---------------- */
+  /** svg(stage, inner, viewBox='0 0 1000 600') → phần tử <svg> đã gắn vào stage */
+  function svg(parent, inner, vb = '0 0 1000 600', cls = 'scene') {
+    const wrap = el('div', 'svgwrap ' + cls);
+    wrap.innerHTML = `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    parent.appendChild(wrap);
+    return wrap.firstElementChild;
+  }
+  /** toạ độ con trỏ trong hệ toạ độ SVG */
+  function pt(svgEl, e) { const p = svgEl.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svgEl.getScreenCTM().inverse()); }
+  /** drag(node, svgEl, {onStart, onMove(x,y,dx,dy), onDrop(x,y) → true để giữ chỗ, false để bật về}) — node là <g>, di chuyển bằng transform */
+  function drag(node, svgEl, o = {}) {
+    let start = null, base = { x: 0, y: 0 };
+    node.style.cursor = 'grab'; node.style.touchAction = 'none';
+    const read = () => { const m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)/.exec(node.getAttribute('transform') || ''); return m ? { x: +m[1], y: +m[2] } : { x: 0, y: 0 }; };
+    const rest = (node.getAttribute('transform') || '').replace(/translate\([^)]*\)/, '').trim();
+    const set = (x, y) => node.setAttribute('transform', `translate(${x} ${y}) ${rest}`);
+    const home = read();
+    node.addEventListener('pointerdown', e => {
+      if (node.dataset.locked) return;
+      e.preventDefault(); node.setPointerCapture(e.pointerId);
+      start = pt(svgEl, e); base = read(); node.classList.add('dragging'); o.onStart && o.onStart();
+    });
+    node.addEventListener('pointermove', e => {
+      if (!start) return;
+      const p = pt(svgEl, e), x = base.x + p.x - start.x, y = base.y + p.y - start.y;
+      set(x, y); o.onMove && o.onMove(x, y, p);
+    });
+    const up = e => {
+      if (!start) return;
+      start = null; node.classList.remove('dragging');
+      const cur = read(), keep = o.onDrop ? o.onDrop(cur.x, cur.y, pt(svgEl, e)) : true;
+      if (keep === false) { node.classList.add('snap'); set(home.x, home.y); setTimeout(() => node.classList.remove('snap'), 350); }
+    };
+    node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
+    return { set, home, reset: () => set(home.x, home.y) };
+  }
+  /** tap(node, fn) — chạm nhanh, chống chạm đúp */
+  function tap(node, fn) {
+    if (!node) return;
+    node.style.cursor = 'pointer';
+    let t = 0, down = null;
+    node.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+    node.addEventListener('pointerup', e => {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) { down = null; return; } // kéo thì không tính là chạm
+      down = null;
+      const n = Date.now(); if (n - t < 250) return; t = n; e.stopPropagation(); fn(e);
+    });
+  }
+  /** chạm vào bất kỳ phần tử nào có data-say="…" trong root → đọc + lắc */
+  function sayables(root) {
+    $$('[data-say]', root).forEach(n => tap(n, () => { sfx.tap(); wiggle(n); say(n.dataset.say); }));
+  }
+
+  /* ---------------- thẻ thông tin ---------------- */
+  /** card({title, art: chuỗi SVG (viewBox 0 0 400 300), vb, facts:[...], col, onClose}) — thẻ to giữa màn hình, đọc lần lượt các câu */
+  function card(o) {
+    closeCard();
+    const ov = el('div', 'overlay');
+    const c = el('div', 'card ' + (o.col ? 'col-' + o.col : ''));
+    c.innerHTML = `<button class="x" aria-label="Đóng">✕</button>
+      <div class="card-art"><svg viewBox="${o.vb || '0 0 400 300'}" preserveAspectRatio="xMidYMid meet">${o.art || ''}</svg></div>
+      <div class="card-body"><h2>${esc(o.title)}</h2>${(o.facts || []).map((f, i) => `<button class="fact" data-i="${i}">🔊 ${esc(f)}</button>`).join('')}</div>`;
+    ov.appendChild(c); fx.appendChild(ov);
+    const close = () => { stopVoice(); ov.remove(); o.onClose && o.onClose(); };
+    tap($('.x', c), close);
+    ov.addEventListener('pointerup', e => { if (e.target === ov) close(); });
+    $$('.fact', c).forEach(b => tap(b, () => { $$('.fact', c).forEach(x => x.classList.remove('on')); b.classList.add('on'); say(o.facts[+b.dataset.i]); }));
+    const facts = $$('.fact', c);
+    const read = i => { if (i >= facts.length || !ov.isConnected) return; facts.forEach(x => x.classList.remove('on')); facts[i].classList.add('on'); say(o.facts[i], { onend: () => later(() => read(i + 1), 250) }); };
+    say(o.title, { onend: () => read(0) });
+    sayables(c);
+    return { el: c, close };
+  }
+  function closeCard() { $$('.overlay', fx).forEach(o => o.remove()); }
+
+  /* ---------------- trình kể chuyện ---------------- */
+  /** story(stage, {pages:[{scene: chuỗi SVG hoặc fn()→chuỗi, text, say?, hint?, act?(svgEl, done, page)}], onEnd})
+      - text hiện dưới tranh và được đọc; say (nếu có) thay cho text khi đọc
+      - phần tử có data-say trong tranh: chạm để nghe
+      - act: trang có trò chơi — nút ▶ bị khoá đến khi gọi done() */
+  function story(stage, o) {
+    stage.classList.add('story');
+    const view = el('div', 'story-view'), bar = el('div', 'story-bar');
+    bar.innerHTML = `<button class="sbtn prev" aria-label="Trang trước">◀</button>
+      <div class="cap"><div class="cap-text"></div><div class="cap-hint"></div></div>
+      <button class="sbtn again" aria-label="Nghe lại">🔊</button><button class="sbtn next" aria-label="Trang sau">▶</button>
+      <div class="dots"></div>`;
+    stage.append(view, bar);
+    const pages = o.pages; let i = 0;
+    $('.dots', bar).innerHTML = pages.map(() => '<i></i>').join('');
+    function show(n) {
+      timers.forEach(t => { clearTimeout(t); clearInterval(t); }); timers = []; // timer của trang cũ không chạy sang trang mới
+      stopVoice(); closeCard();
+      i = Math.max(0, Math.min(pages.length - 1, n));
+      const p = pages[i];
+      view.innerHTML = '';
+      const s = svg(view, typeof p.scene === 'function' ? p.scene() : p.scene, p.vb);
+      s.classList.add('enter');
+      $('.cap-text', bar).textContent = p.text;
+      $('.cap-hint', bar).textContent = p.hint ? '👆 ' + p.hint : '';
+      $$('.dots i', bar).forEach((d, k) => d.className = k < i ? 'seen' : k === i ? 'cur' : '');
+      $('.prev', bar).style.visibility = i ? 'visible' : 'hidden';
+      const nx = $('.next', bar);
+      nx.classList.toggle('locked', !!p.act);
+      nx.classList.remove('pulse');
+      sayables(s);
+      const done = () => { if (pages[i] !== p) return; nx.classList.remove('locked'); nx.classList.add('pulse'); $('.cap-hint', bar).textContent = ''; };
+      const spoken = p.say || p.text;
+      say(spoken, { onend: () => { if (p.hint && pages[i] === p && !nx.classList.contains('pulse')) later(() => pages[i] === p && say(p.hint), 300); else if (!p.act && pages[i] === p) nx.classList.add('pulse'); } });
+      if (p.act) p.act(s, done, p);
+    }
+    tap($('.prev', bar), () => { sfx.tap(); show(i - 1); });
+    tap($('.again', bar), () => { const p = pages[i]; say(p.say || p.text); });
+    tap($('.next', bar), () => {
+      const nx = $('.next', bar);
+      if (nx.classList.contains('locked')) { sfx.oops(); wiggle(nx); pages[i].hint && say(pages[i].hint); return; }
+      sfx.whoosh();
+      if (i === pages.length - 1) { o.onEnd ? o.onEnd() : win(); return; }
+      show(i + 1);
+    });
+    show(0);
+    return { show, get i() { return i; } };
+  }
+
+  /* ---------------- sticker / hoàn thành ---------------- */
+  let cur = null; // {mod, item}
+  /** win(text?) — bé hoàn thành bài đang mở: pháo giấy + sticker */
+  function win(text) {
+    if (!cur) return;
+    const key = cur.mod.id + '/' + cur.item.id, first = !S.done[key];
+    S.done[key] = Date.now(); save();
+    sfx.win(); confetti(60);
+    const ov = el('div', 'overlay');
+    ov.innerHTML = `<div class="winbox"><div class="sticker">${cur.item.emoji}</div><h2>${esc(text || 'Bé giỏi quá!')}</h2><p>${first ? 'Bé nhận được hình dán mới!' : 'Bé đã có hình dán này rồi nè.'}</p>
+      <div class="row"><button class="btn again">🔁 Chơi lại</button><button class="btn go col-mint">✨ Bài khác</button></div></div>`;
+    fx.appendChild(ov);
+    say((text || 'Bé giỏi quá!') + (first ? ' Bé nhận được một hình dán mới!' : ''));
+    tap($('.again', ov), () => { ov.remove(); openItem(cur.mod, cur.item); });
+    tap($('.go', ov), () => { ov.remove(); openModule(cur.mod); });
+  }
+
+  /* ---------------- màn hình ---------------- */
+  const MODS = [];
+  function module(m) { MODS.push(m); }
+  function chrome(title, onBack, col) {
+    app.innerHTML = '';
+    const top = el('div', 'top ' + (col ? 'col-' + col : ''));
+    top.innerHTML = `${onBack ? '<button class="back" aria-label="Quay lại">◀</button>' : '<span></span>'}<h1>${title}</h1><button class="gear" aria-label="Phụ huynh (giữ 1 giây)">⚙️</button>`;
+    app.appendChild(top);
+    if (onBack) tap($('.back', top), () => { sfx.tap(); onBack(); });
+    holdGear($('.gear', top));
+    return top;
+  }
+  const doneCount = m => m.items.filter(it => S.done[m.id + '/' + it.id]).length;
+  function home() {
+    clearScreen(); closeCard(); cur = null;
+    document.body.dataset.mod = '';
+    chrome(`Bé Khám Phá <span class="sub">của ${esc(S.name)}</span>`);
+    const total = MODS.reduce((a, m) => a + m.items.length, 0), got = MODS.reduce((a, m) => a + doneCount(m), 0);
+    const g = el('div', 'home');
+    g.innerHTML = MODS.map((m, k) => `<button class="mod col-${m.col}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
+      <div class="mod-name">${m.emoji} ${esc(m.title)}</div><div class="mod-desc">${esc(m.desc || '')}</div><div class="mod-prog">⭐ ${doneCount(m)}/${m.items.length}</div></button>`).join('')
+      + `<button class="book" data-k="book"><span>📒</span> Hình dán của bé <b>${got}/${total}</b></button>`;
+    app.appendChild(g);
+    $$('.mod', g).forEach(b => tap(b, () => { sfx.tap(); openModule(MODS[+b.dataset.k]); }));
+    tap($('.book', g), () => { sfx.tap(); stickerBook(); });
+    say(`Chào ${S.name}! Hôm nay mình khám phá gì nào?`);
+  }
+  function openModule(m) {
+    clearScreen(); closeCard(); cur = null;
+    document.body.dataset.mod = m.id;
+    chrome(`${m.emoji} ${esc(m.title)}`, home, m.col);
+    const g = el('div', 'items');
+    g.innerHTML = m.items.map((it, k) => `<button class="item col-${it.col || m.col} ${S.done[m.id + '/' + it.id] ? 'done' : ''}" data-k="${k}">
+      <div class="item-art">${it.thumb ? `<svg viewBox="${it.thumbVb || '0 0 200 160'}">${it.thumb}</svg>` : `<span>${it.emoji}</span>`}</div>
+      <div class="item-name">${esc(it.title)}</div>${S.done[m.id + '/' + it.id] ? '<i class="tick">⭐</i>' : ''}</button>`).join('');
+    app.appendChild(g);
+    $$('.item', g).forEach(b => tap(b, () => { sfx.tap(); openItem(m, m.items[+b.dataset.k]); }));
+    say(m.intro || m.title);
+  }
+  function openItem(m, it) {
+    clearScreen(); closeCard();
+    cur = { mod: m, item: it };
+    document.body.dataset.mod = m.id;
+    chrome(`${it.emoji} ${esc(it.title)}`, () => openModule(m), it.col || m.col);
+    const stage = el('div', 'stage');
+    app.appendChild(stage);
+    try { const c = it.run(stage, API); if (typeof c === 'function') onLeave(c); }
+    catch (err) { console.error(err); stage.innerHTML = `<p class="err">Ối, bài này bị lỗi: ${esc(err.message)}</p>`; }
+  }
+  function stickerBook() {
+    clearScreen();
+    chrome('📒 Hình dán của bé', home);
+    const g = el('div', 'stickers');
+    g.innerHTML = MODS.map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
+      const has = S.done[m.id + '/' + it.id];
+      return `<div class="st ${has ? 'has' : ''}"><span>${has ? it.emoji : '❔'}</span><small>${esc(it.title)}</small></div>`;
+    }).join('')}</div></section>`).join('');
+    app.appendChild(g);
+    document.body.classList.add('scroll'); onLeave(() => document.body.classList.remove('scroll'));
+    const n = Object.keys(S.done).length;
+    say(n ? `Bé đã có ${n} hình dán rồi! Giỏi quá!` : 'Bé chơi các bài để nhận hình dán nhé!');
+  }
+
+  /* ---------------- phụ huynh ---------------- */
+  function holdGear(btn) {
+    let t;
+    btn.addEventListener('pointerdown', () => { btn.classList.add('holding'); t = setTimeout(() => { btn.classList.remove('holding'); parent(); }, 900); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => { clearTimeout(t); btn.classList.remove('holding'); }));
+  }
+  function parent() {
+    const ov = el('div', 'overlay');
+    ov.innerHTML = `<div class="panel"><button class="x">✕</button><h2>⚙️ Phụ huynh</h2>
+      <label>Tên bé <input id="pName" value="${esc(S.name)}"></label>
+      <label>Giọng đọc <select id="pVoice"></select></label>
+      <label>Tốc độ đọc <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Thử</button></label>
+      <p class="note" id="pNote"></p>
+      <button class="btn sm col-coral" id="pReset">Xoá hình dán</button>
+      <p class="note">Mẹo: ngồi cùng con, hỏi lại "Vì sao vậy con?" sau mỗi bài. Chạm vào nhân vật / bộ phận để nghe tên. Trên iPad: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng "Linh (Nâng cao)" cho giọng hay hơn.</p></div>`;
+    fx.appendChild(ov);
+    const fill = () => {
+      const tag = v => voiceScore(v) >= 100 ? ' ⭐' : voiceScore(v) >= 60 ? ' ✨' : '';
+      $('#pVoice', ov).innerHTML = viVoices.map(v => `<option value="${esc(v.voiceURI)}" ${viVoice === v ? 'selected' : ''}>${esc(v.name)}${tag(v)}</option>`).join('') || '<option>(chưa có giọng tiếng Việt)</option>';
+      $('#pNote', ov).textContent = viVoices.length ? `${viVoices.length} giọng tiếng Việt trên máy.` : 'Máy chưa có giọng tiếng Việt.';
+    };
+    fill();
+    $('#pVoice', ov).onchange = e => { S.voice = e.target.value; save(); loadVoice(); say('Xin chào bé!'); };
+    $('#pRate', ov).oninput = e => { S.rate = +e.target.value; save(); };
+    $('#pName', ov).onchange = e => { S.name = e.target.value.trim() || 'Bé'; save(); };
+    tap($('#pTest', ov), () => say('Ngày xửa ngày xưa, có một cây tre trăm đốt.'));
+    tap($('#pReset', ov), () => { if (confirm('Xoá hết hình dán?')) { S.done = {}; save(); ov.remove(); home(); } });
+    tap($('.x', ov), () => { ov.remove(); if (!cur) home(); });
+  }
+
+  const API = { S, save, say, sayQ, stopVoice, sfx, tone, noise, later, every, onLeave, confetti, toast, burst, wiggle, svg, pt, drag, tap, sayables, card, closeCard, story, win, $, $$, el, esc, rnd, pick, shuffle };
+  return Object.assign(API, { module, home, MODS, openModule, openItem });
+})();
+
+window.addEventListener('load', () => {
+  KP.home();
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+});
+// iOS cần một lần chạm để mở khoá âm thanh
+document.addEventListener('pointerdown', function unlock() {
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch {}
+  document.removeEventListener('pointerdown', unlock);
+}, { once: true });

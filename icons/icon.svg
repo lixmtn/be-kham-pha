@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f8f"/><stop offset="1" stop-color="#8a6fe8"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<circle cx="110" cy="110" r="6" fill="#fff"/><circle cx="420" cy="90" r="5" fill="#fff"/><circle cx="430" cy="300" r="4" fill="#fff"/><circle cx="80" cy="330" r="4" fill="#fff"/>
+<path d="M400 160 l10 22 24 3 -18 16 5 24 -21 -12 -21 12 5 -24 -18 -16 24 -3z" fill="#ffd84a"/>
+<ellipse cx="236" cy="236" rx="170" ry="46" fill="none" stroke="#ffc9e3" stroke-width="22" transform="rotate(-18 236 236)"/>
+<circle cx="236" cy="236" r="112" fill="#ff8fc0"/>
+<path d="M140 200 q96 -30 192 0" stroke="#ff6fa8" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M134 262 q102 26 204 -4" stroke="#ff6fa8" stroke-width="14" fill="none" stroke-linecap="round"/>
+<circle cx="200" cy="232" r="12" fill="#3a2d5f"/><circle cx="272" cy="232" r="12" fill="#3a2d5f"/>
+<path d="M210 270 q26 22 52 0" stroke="#3a2d5f" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g transform="translate(370 470)"><rect x="-14" y="-40" width="28" height="38" rx="6" fill="#7ed35a"/><rect x="-14" y="-82" width="28" height="38" rx="6" fill="#6cc24a"/><rect x="-14" y="-124" width="28" height="38" rx="6" fill="#7ed35a"/><path d="M0 -124 q36 -36 72 -24 q-36 8 -72 24z" fill="#5fbf4a"/></g>
+</svg>
