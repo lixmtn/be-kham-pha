@@ -87,7 +87,7 @@
     run(stage, K) {
       const treeApples = [[420, 250], [500, 150], [580, 230], [470, 330], [612, 300], [380, 310]];
       K.story(stage, {
-        onEnd: () => K.win(L('Bé giỏi như chú Newton!', 'You are as clever as Newton!')),
+        onEnd: () => K.win(L('Bé tò mò giống chú Newton!', 'You are curious, just like Newton!')),
         pages: [
           {
             scene: A.scene({}) + A.house(840, 480, 0.9) + A.tree(330, 500, 1.3, { fruit: '#e8423c', n: 6 }) + P({ ...NEWTON, x: 580, y: 530, arms: 'wave' }, L('Chào bé! Chú là Isaac Newton.', 'Hello! I am Isaac Newton.')),
@@ -129,7 +129,7 @@
                 requestAnimationFrame(step);
                 function landed() {
                   n++;
-                  const msg = [L('Rơi xuống đất rồi! Trọng lực kéo quả táo xuống.', 'It fell to the ground! Gravity pulled the apple down.'), L('Lại rơi xuống nữa! Quả táo không bao giờ bay lên trời.', 'Down again! Apples never fly up into the sky.'), L('Ba quả rồi! Giỏi quá! Thứ gì cũng rơi xuống đất.', 'Three apples! Great job! Everything falls down to the ground.')][n - 1];
+                  const msg = [L('Rơi xuống đất rồi! Trọng lực kéo quả táo xuống.', 'It fell to the ground! Gravity pulled the apple down.'), L('Lại rơi xuống nữa! Quả táo không bao giờ bay lên trời.', 'Down again! Apples never fly up into the sky.'), L('Ba quả rồi! Thứ gì cũng rơi xuống đất.', 'Three apples! Everything falls down to the ground.')][n - 1];
                   if (msg) K.say(msg);
                   if (n === 3) done();
                 }
@@ -170,7 +170,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...NEWTON, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...NEWTON, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<g data-say="${L('Trọng lực kéo mọi thứ rơi xuống đất.', 'Gravity pulls everything down to the ground.')}">${earth(470, 260, 60)}${apple(470, 160, 1.4)}<path d="M470 180 v40" stroke="#e0584a" stroke-width="7" stroke-linecap="round"/>${txt(470, 370, L('Trọng lực', 'Gravity'), 30)}${txt(470, 405, L('kéo mọi thứ xuống', 'pulls things down'), 22, '#7d72a0')}</g>
               <g data-say="${L('Ánh sáng trắng có bảy màu cầu vồng.', 'White light has the seven colors of the rainbow.')}">${['#ff3b3b', '#ff9a2a', '#ffe23d', '#3fcf5e', '#4fa3ff', '#4b4fc9', '#9a5ad1'].map((c, i) => `<path d="M${700 + i * 9} 300 A${120 - i * 12} ${120 - i * 12} 0 0 1 ${940 - i * 9} 300" stroke="${c}" stroke-width="10" fill="none" transform="translate(-50 0)"/>`).join('')}${txt(770, 370, L('7 màu cầu vồng', '7 rainbow colors'), 30)}${txt(770, 405, L('trong ánh sáng trắng', 'inside white light'), 22, '#7d72a0')}</g>`),
             text: L('Trọng lực kéo mọi thứ rơi xuống đất. Và ánh sáng trắng có bảy màu cầu vồng.', 'Gravity pulls everything down to the ground. And white light has the seven colors of the rainbow.'),
@@ -240,7 +240,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...GALILEO, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...GALILEO, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<g data-say="${L('Mặt Trăng có nhiều hố tròn.', 'The Moon has lots of round craters.')}"><circle cx="460" cy="230" r="60" fill="#efe6c8"/><circle cx="440" cy="210" r="14" fill="#d8cca6"/><circle cx="480" cy="250" r="18" fill="#d8cca6"/><circle cx="478" cy="200" r="8" fill="#d8cca6"/>${txt(460, 330, L('Mặt Trăng', 'The Moon'), 26)}</g>
               <g data-say="${L('Sao Mộc có bốn mặt trăng nhỏ.', 'Jupiter has four little moons.')}"><circle cx="660" cy="230" r="40" fill="#e8b98a"/><path d="M624 218 h72 M622 236 h76" stroke="#c98a5a" stroke-width="7"/>${[-80, -60, 60, 82].map(d => `<circle cx="${660 + d}" cy="230" r="7" fill="#9a8ad1"/>`).join('')}${txt(660, 330, L('Sao Mộc', 'Jupiter'), 26)}</g>
               <g data-say="${L('Trên trời có rất rất nhiều ngôi sao.', 'There are so, so many stars in the sky.')}">${[...Array(9)].map((_, i) => A.star(820 + (i % 3) * 40, 190 + Math.floor(i / 3) * 40, 12, '#ffc63d')).join('')}${txt(860, 330, L('Rất nhiều sao', 'So many stars'), 26)}</g>
@@ -344,7 +344,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...ARCHI, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...ARCHI, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<rect x="400" y="140" width="510" height="230" rx="16" fill="#dff3ff"/><rect x="400" y="230" width="510" height="140" rx="16" fill="#4fb3e8" opacity=".5"/>
               <g data-say="${L('Vịt cao su, lá cây, quả táo thì nổi.', 'The rubber duck, the leaf and the apple float.')}"><g transform="translate(480 220)">${OBJ[0].art}</g><g transform="translate(560 226)">${OBJ[2].art}</g><g transform="translate(640 220)">${apple(0, 0, 1.4)}</g>${txt(560, 175, L('Nổi ⬆', 'Float ⬆'), 30, '#1f9fb1')}</g>
               <g data-say="${L('Hòn đá, đồng xu, chìa khoá thì chìm.', 'The rock, the coin and the key sink.')}"><g transform="translate(740 340)">${OBJ[1].art}</g><g transform="translate(820 345)">${A.coin(0, 0, 1.2)}</g><g transform="translate(870 300)">${OBJ[5].art}</g>${txt(810, 175, L('Chìm ⬇', 'Sink ⬇'), 30, '#e0584a')}</g>
@@ -382,7 +382,7 @@
             scene: A.scene({ clouds: false }) + P({ ...CURIE, x: 380, y: 540, mood: 'happy', arms: 'up' }, L('Cô đoạt giải Nobel hai lần!', 'I won the Nobel Prize two times!'))
               + medal(330, 300, 1.3) + medal(430, 300, 1.3)
               + P({ hair: 'pigtails', style: 'labcoat', top: '#ff8fc0', x: 650, y: 540, s: 0.8, arms: 'wave', mood: 'happy' }, L('Con cũng muốn làm nhà khoa học!', 'I want to be a scientist too!'))
-              + bubble(720, 250, L('Con gái giỏi lắm!', 'Girls are so smart!'), { size: 30, say: L('Con gái cũng làm nhà khoa học giỏi lắm đó!', 'Girls can be great scientists too!'), tail: -50 }),
+              + bubble(720, 250, L('Con gái làm được!', 'Girls can do it!'), { size: 30, say: L('Con gái cũng làm nhà khoa học giỏi lắm đó!', 'Girls can be great scientists too!'), tail: -50 }),
             text: L('Cô là người phụ nữ đầu tiên đoạt giải Nobel, và đoạt giải tới hai lần! Con gái cũng làm nhà khoa học giỏi lắm đó.', 'She was the first woman to win the Nobel Prize, and she won it two times! Girls can be great scientists too.'),
           },
           {
@@ -444,7 +444,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...CURIE, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...CURIE, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               Object.entries(MIX).map(([k, m], i) => `<g data-say="${L(`${cap(COLORS[k[1]][1])} với ${COLORS[k[0]][1]} thành màu ${m[1]}.`, `${cap(COLORS[k[1]][1])} and ${COLORS[k[0]][1]} make ${m[1]}.`)}"><circle cx="440" cy="${170 + i * 85}" r="26" fill="${COLORS[k[1]][0]}"/>${txt(490, 182 + i * 85, '+', 40)}<circle cx="540" cy="${170 + i * 85}" r="26" fill="${COLORS[k[0]][0]}"/>${txt(590, 182 + i * 85, '=', 40)}<circle cx="645" cy="${170 + i * 85}" r="32" fill="${m[0]}"/>${txt(700, 182 + i * 85, m[1], 30, '#3a2d5f', 'start')}</g>`).join('')
               + `<g data-say="${L('Con gái cũng làm nhà khoa học giỏi!', 'Girls can be great scientists too!')}">${medal(860, 260, 1.4)}</g>${txt(655, 460, L('Bé cũng làm nhà khoa học được!', 'You can be a scientist too!'), 30, '#e66aa1')}`),
             text: L('Thí nghiệm giúp mình tìm ra điều mới. Bé cũng có thể trở thành nhà khoa học, giống cô Marie Curie!', 'Experiments help us discover new things. You can become a scientist too, just like Marie Curie!'),
@@ -530,7 +530,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...EDISON, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...EDISON, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<g data-say="${L('Dòng điện chạy thành vòng tròn khép kín thì đèn mới sáng.', 'The light turns on only when electricity flows in a closed loop.')}">${bulb(500, 210, .7, true)}<path d="M480 260 Q420 330 470 370 H530 Q580 330 520 260" stroke="#e85d5d" stroke-width="6" fill="none"/><rect x="460" y="360" width="80" height="30" rx="6" fill="#3a3346"/>${txt(500, 430, L('Vòng khép kín', 'Closed loop'), 26)}</g>
               <g data-say="${L('Làm sai thì cứ thử lại, đừng bỏ cuộc!', 'If it goes wrong, try again. Never give up!')}">${txt(780, 240, '💪', 80)}${txt(780, 310, L('Thử lại,', 'Try again,'), 30)}${txt(780, 350, L('không bỏ cuộc!', 'never give up!'), 30)}</g>
               <g data-say="${L('Bé không được tự chạm vào ổ điện nhé, nguy hiểm lắm!', 'Never touch power sockets by yourself. It is very dangerous!')}"><rect x="690" y="390" width="190" height="64" rx="16" fill="#ffe1dc"/>${txt(785, 432, L('⚠️ Không chạm ổ điện', '⚠️ No touching sockets'), 20, '#e0584a')}</g>`),
@@ -611,7 +611,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...DARWIN, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...DARWIN, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               ANIMALS.map((a, i) => `<g data-say="${a.msg.replace(L('Đúng rồi! ', 'Right! '), '')}" transform="translate(${440 + i * 140} 300)"><g transform="scale(.8)">${a.art}</g>${txt(0, 60, a.name, 22)}</g>`).join('')
               + txt(655, 440, L('Mỗi con vật hợp với nhà của nó!', 'Every animal fits its home!'), 30, '#25a77b')),
             text: L('Mỗi con vật có thân hình hợp với nơi nó sống. Lạc đà có bướu, gấu Bắc Cực có bộ lông dày ấm áp.', 'Every animal has a body that fits the place it lives. Camels have humps, and polar bears have thick, warm fur.'),
@@ -697,7 +697,7 @@
             },
           },
           {
-            scene: learnBg() + P({ ...EINSTEIN, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...EINSTEIN, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<g data-say="${L('Ánh sáng nhanh nhất. Một giây đi vòng quanh Trái Đất bảy lần.', 'Light is the fastest. In one second it goes around the Earth seven times.')}">${earth(500, 260, 70)}<ellipse cx="500" cy="260" rx="110" ry="40" fill="none" stroke="#ffe23d" stroke-width="6" stroke-dasharray="14 10"/>${A.star(610, 260, 18, '#ffe23d')}${txt(500, 380, L('Ánh sáng nhanh nhất!', 'Light is the fastest!'), 26)}${txt(500, 412, L('1 giây = 7 vòng Trái Đất', '1 second = 7 trips around Earth'), 22, '#7d72a0')}</g>
               <g data-say="${L('Hỏi vì sao giúp mình học được nhiều điều.', 'Asking why helps us learn so many things.')}">${txt(800, 280, '❓', 90)}${txt(800, 380, L('Hãy hỏi: Vì sao?', 'Always ask: Why?'), 28)}</g>`),
             text: L('Hỏi "vì sao?" giúp mình học được thật nhiều điều. Và ánh sáng là nhanh nhất!', 'Asking why helps us learn so many things. And light is the fastest!'),
@@ -715,7 +715,7 @@
     run(stage, K) {
       const field = (y = 470) => `<rect y="${y}" width="1000" height="${600 - y}" fill="#8fd16a"/>` + [...Array(10)].map((_, i) => A.rice(50 + i * 100, y + 60 + (i % 2) * 20, .9)).join('');
       K.story(stage, {
-        onEnd: () => K.win(L('Bé trồng lúa giỏi quá!', 'You are a great rice farmer!')),
+        onEnd: () => K.win(L('Bé đã trồng lúa từ hạt đến bát cơm!', 'You grew rice from seed to bowl!')),
         pages: [
           {
             scene: A.scene({ ground: false }) + field(440) + P({ ...LDC, hat: 'nonla', x: 500, y: 545, arms: 'wave' }, L('Chào bé! Bác là Lương Định Của.', 'Hello! I am Luong Dinh Cua.')),
@@ -798,13 +798,13 @@
                 tween(svg, 900, t => gs.forEach(([e, sx, sy], i) => { const tt = Math.min(1, t * 1.2 - i * .03 > 0 ? t * 1.2 - i * .03 : 0); e.setAttribute('cx', sx + (880 - sx) * tt); e.setAttribute('cy', sy + (480 - sy) * tt - Math.sin(tt * Math.PI) * 120); }), () => {
                   gs.forEach(([e]) => e.remove());
                   svg.querySelector('#sc-ricebowl').setAttribute('opacity', cut / 3);
-                  if (cut === 3) { K.sfx.good(); tell(L('Một bát cơm thơm ngon! 🍚', 'A yummy bowl of rice! 🍚'), L('Một bát cơm thơm ngon! Bé trồng lúa giỏi quá!', 'A yummy bowl of rice! You are a great rice farmer!')); done(); }
+                  if (cut === 3) { K.sfx.good(); tell(L('Một bát cơm thơm ngon! 🍚', 'A yummy bowl of rice! 🍚'), L('Một bát cơm thơm ngon! Con chăm cây lúa cẩn thận quá!', 'A yummy bowl of rice! You took such good care of the rice!')); done(); }
                 });
               }));
             },
           },
           {
-            scene: learnBg() + P({ ...LDC, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Bé giỏi quá!', 'Great job!')) + board(
+            scene: learnBg() + P({ ...LDC, x: 180, y: 540, mood: 'happy', arms: 'wave' }, L('Con đã làm thí nghiệm rồi!', 'You did the experiment!')) + board(
               `<g data-say="${L('Cây lúa cần đất.', 'Rice plants need soil.')}">${txt(450, 250, '🟫', 60)}${txt(450, 300, L('Đất', 'Soil'), 26)}</g><g data-say="${L('Cây lúa cần nước.', 'Rice plants need water.')}">${txt(570, 250, '💧', 60)}${txt(570, 300, L('Nước', 'Water'), 26)}</g><g data-say="${L('Cây lúa cần ánh nắng.', 'Rice plants need sunshine.')}">${txt(690, 250, '☀️', 60)}${txt(690, 300, L('Nắng', 'Sun'), 26)}</g>
               <g data-say="${L('Rồi cây lúa cho mình hạt gạo, nấu thành cơm.', 'Then the rice plant gives us grains, which we cook into rice.')}">${A.rice(820, 290, .9)}${txt(820, 330, L('Hạt gạo', 'Rice grains'), 26)}</g>
               <g data-say="${L('Mỗi hạt cơm là công sức của bác nông dân. Mình ăn hết cơm nhé!', 'Every grain of rice is the hard work of farmers. Let\'s finish our rice!')}">${A.bowl(520, 440, .8)}${txt(720, 425, L('Ăn hết cơm nhé!', 'Finish your rice!'), 30, '#25a77b')}</g>`),

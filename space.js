@@ -406,7 +406,7 @@
         if (t > 5 && !astroShown) {
           astroShown = true; astro.setAttribute('opacity', 1);
           K.sfx.magic();
-          K.sayQ(L(['Tên lửa bay vào vũ trụ rồi!', 'Người bay vào vũ trụ gọi là phi hành gia.', 'Phi hành gia mặc bộ đồ đặc biệt và đội mũ kính để thở được.', 'Trong vũ trụ, mọi thứ đều bay lơ lửng!'], ['The rocket is in space!', 'People who fly into space are called astronauts.', 'Astronauts wear special suits and helmets so they can breathe.', 'In space, everything floats!']), () => K.win(L('Phi hành gia nhí giỏi quá!', 'Great job, little astronaut!')));
+          K.sayQ(L(['Tên lửa bay vào vũ trụ rồi!', 'Người bay vào vũ trụ gọi là phi hành gia.', 'Phi hành gia mặc bộ đồ đặc biệt và đội mũ kính để thở được.', 'Trong vũ trụ, mọi thứ đều bay lơ lửng!'], ['The rocket is in space!', 'People who fly into space are called astronauts.', 'Astronauts wear special suits and helmets so they can breathe.', 'In space, everything floats!']), () => K.win(L('Phi hành gia nhí đã phóng tên lửa rồi!', 'Little astronaut, you launched the rocket!')));
           ln.textContent = L('👩‍🚀 Xin chào vũ trụ!', '👩‍🚀 Hello, space!');
         }
         if (astroShown) { const a = Math.min(1, (t - 5) / 2); astro.setAttribute('transform', `translate(${(1100 - a * 240).toFixed(1)} ${(240 + Math.sin(t * 1.5) * 10).toFixed(1)})`); }

@@ -115,7 +115,7 @@
           svg.querySelector('#cnt').textContent = n * 10 + L(' đốt', ' knots');
           K.sfx.tick(n);
           if (n < 10) K.say(NUM10[n] + L(' đốt', ' knots'));
-          else { K.say(L('Một trăm đốt tre rồi! Bé đếm giỏi quá!', 'One hundred bamboo knots! You counted so well!')); K.confetti(30); done(); }
+          else { K.say(L('Một trăm đốt tre rồi! Bé đếm từng chục, đủ một trăm!', 'One hundred bamboo knots! You counted by tens all the way!')); K.confetti(30); done(); }
         }));
       } },
     { scene: () => A.scene({ gc: '#7cc35a', gc2: '#5fae45', back: forest() }) + khoai(110, 560, { id: 'kh', mood: 'happy', arms: 'up' })
@@ -317,7 +317,7 @@
               svg.querySelector('#cnt').textContent = L(`Lễ vật: ${n}/3`, `Gifts: ${n}/3`);
               burstAt(svg, tx, 400, '⭐', 6);
               if (n === 3) { K.say(L('Đủ ba lễ vật rồi! Sơn Tinh cưới được Mỵ Nương!', 'All three gifts! Son Tinh will marry My Nuong!')); K.confetti(30); done(); }
-              else K.say(L('Giỏi quá!', 'Well done!'));
+              else K.say(L('Núi cao thêm rồi!', 'The mountain grew taller!'));
               return true;
             },
           });
@@ -494,7 +494,7 @@
           tween(800, t => g.setAttribute('transform', `translate(${x + (850 - x) * t} ${y + (470 - y) * t - Math.sin(t * Math.PI) * 120})`), () => h.remove());
           svg.querySelector('#cnt').textContent = L(`Thóc: ${n}/12`, `Husks: ${n}/12`);
           if (n === 12) { K.say(L('Xong rồi! Gạo ra gạo, thóc ra thóc! Cảm ơn chim sẻ!', 'All done! Rice here, husks there! Thank you, sparrows!')); K.confetti(30); done(); }
-          else if (n % 3 === 0) K.say(pick([L('Chíp chíp!', 'Tweet tweet!'), L('Nhặt nữa nào!', 'Pick some more!'), L('Giỏi quá!', 'Well done!')]));
+          else if (n % 3 === 0) K.say(pick([L('Chíp chíp!', 'Tweet tweet!'), L('Nhặt nữa nào!', 'Pick some more!'), L('Con nhặt nhanh tay quá!', 'Quick hands!')]));
         }));
       } },
     { scene: () => A.scene({ back: A.house(160, 470, .8) }) + but(250, 550, { s: .9, line: L('Ta tặng con quần áo đẹp để đi hội.', 'Here are pretty clothes for the festival.') }) + `<g id="tm">${tam(520, 555, { s: 1.25, nosay: true })}</g>`

@@ -280,10 +280,10 @@ const KP = (() => {
     S.done[key] = Date.now(); save();
     sfx.win(); confetti(60);
     const ov = el('div', 'overlay');
-    ov.innerHTML = `<div class="winbox"><div class="sticker">${cur.item.emoji}</div><h2>${esc(text || L('Bé giỏi quá!', 'Great job!'))}</h2><p>${first ? L('Bé nhận được hình dán mới!', 'You got a new sticker!') : L('Bé đã có hình dán này rồi nè.', 'You already have this sticker.')}</p>
+    ov.innerHTML = `<div class="winbox"><div class="sticker">${cur.item.emoji}</div><h2>${esc(text || L('Con làm được rồi!', 'You did it!'))}</h2><p>${first ? L('Bé nhận được hình dán mới!', 'You got a new sticker!') : L('Bé đã có hình dán này rồi nè.', 'You already have this sticker.')}</p>
       <div class="row"><button class="btn again">🔁 ${L('Chơi lại', 'Again')}</button><button class="btn go col-mint">✨ ${L('Bài khác', 'More')}</button></div></div>`;
     fx.appendChild(ov);
-    say((text || L('Bé giỏi quá!', 'Great job!')) + (first ? L(' Bé nhận được một hình dán mới!', ' You got a new sticker!') : ''));
+    say((text || L('Con làm được rồi!', 'You did it!')) + (first ? L(' Bé nhận được một hình dán mới!', ' You got a new sticker!') : ''));
     tap($('.again', ov), () => { ov.remove(); openItem(cur.mod, cur.item); });
     tap($('.go', ov), () => { ov.remove(); openModule(cur.mod); });
   }
@@ -351,7 +351,7 @@ const KP = (() => {
     app.appendChild(g);
     document.body.classList.add('scroll'); onLeave(() => document.body.classList.remove('scroll'));
     const n = Object.keys(S.done).length;
-    say(n ? L(`Bé đã có ${n} hình dán rồi! Giỏi quá!`, `You have ${n} stickers! Wonderful!`) : L('Bé chơi các bài để nhận hình dán nhé!', 'Play the games to collect stickers!'));
+    say(n ? L(`Bé đã có ${n} hình dán rồi! Mỗi hình là một bài con đã làm xong.`, `You have ${n} stickers! Each one is a lesson you finished.`) : L('Bé chơi các bài để nhận hình dán nhé!', 'Play the games to collect stickers!'));
   }
 
   /* ---------------- phụ huynh ---------------- */

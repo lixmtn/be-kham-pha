@@ -158,7 +158,7 @@ const VIL = (() => {
     st.mission = { d: today() }; st.flowers = (st.flowers || 0) + 1;
     log('mission', 'làm việc ngoài đời: ' + missionToday()[0], 'did a real-world job: ' + missionToday()[1]);
     K.sfx.magic(); K.confetti(40); renderHub();
-    khoai(L(`Giỏi quá ${S.name}! Mỗi việc tốt ngoài đời, một bông hoa nở trước nhà mình.`, `Well done ${S.name}! For every good thing you do, a flower blooms by our house.`));
+    khoai(L(`${S.name} đã giúp được việc thật rồi! Mỗi việc tốt ngoài đời, một bông hoa nở trước nhà mình.`, `${S.name}, you helped for real! For every good thing you do, a flower blooms by our house.`));
   }
 
   /* ---------------- câu hỏi bữa tối (cho ba mẹ) ---------------- */
