@@ -16,7 +16,7 @@ const KP = (() => {
 
   /* ---------------- state ---------------- */
   const KEY = 'be-kham-pha-v1';
-  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '', voiceEn: '', lang: 'vi' };
+  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '', voiceEn: '', lang: 'vi', limit: 20, play: { ms: 0, last: 0 } };
   let S;
   try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = structuredClone(DEFAULT); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -306,10 +306,11 @@ const KP = (() => {
     clearScreen(); closeCard(); cur = null;
     document.body.dataset.mod = '';
     chrome(L(`Bé Khám Phá <span class="sub">của ${esc(S.name)}</span>`, `Little Explorer <span class="sub">· ${esc(S.name)}</span>`));
-    const total = MODS.reduce((a, m) => a + m.items.length, 0), got = MODS.reduce((a, m) => a + doneCount(m), 0);
-    const g = el('div', 'home');
-    g.innerHTML = MODS.map((m, k) => `<button class="mod col-${m.col}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
-      <div class="mod-name">${m.emoji} ${esc(m.title)}</div><div class="mod-desc">${esc(m.desc || '')}</div><div class="mod-prog">⭐ ${doneCount(m)}/${m.items.length}</div></button>`).join('')
+    const SM = MODS.filter(m => !m.noStickers);
+    const total = SM.reduce((a, m) => a + m.items.length, 0), got = SM.reduce((a, m) => a + doneCount(m), 0);
+    const g = el('div', 'home' + (MODS.some(m => m.hero) ? ' has-hero' : ''));
+    g.innerHTML = MODS.map((m, k) => `<button class="mod col-${m.col} ${m.hero ? 'hero' : ''}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
+      <div class="mod-name">${m.emoji} ${esc(m.title)}</div><div class="mod-desc">${esc(m.desc || '')}</div>${m.noStickers ? (m.badge ? `<div class="mod-prog">${m.badge()}</div>` : '') : `<div class="mod-prog">⭐ ${doneCount(m)}/${m.items.length}</div>`}</button>`).join('')
       + `<button class="book" data-k="book"><span>📒</span> ${L('Hình dán của bé', 'My stickers')} <b>${got}/${total}</b></button>`;
     app.appendChild(g);
     $$('.mod', g).forEach(b => tap(b, () => { sfx.tap(); openModule(MODS[+b.dataset.k]); }));
@@ -317,6 +318,7 @@ const KP = (() => {
     say(L(`Chào ${S.name}! Hôm nay mình khám phá gì nào?`, `Hi ${S.name}! What shall we explore today?`));
   }
   function openModule(m) {
+    if (m.direct) return openItem(m, m.items[0]);
     clearScreen(); closeCard(); cur = null;
     document.body.dataset.mod = m.id;
     chrome(`${m.emoji} ${esc(m.title)}`, home, m.col);
@@ -332,7 +334,7 @@ const KP = (() => {
     clearScreen(); closeCard();
     cur = { mod: m, item: it };
     document.body.dataset.mod = m.id;
-    chrome(`${it.emoji} ${esc(it.title)}`, () => openModule(m), it.col || m.col);
+    chrome(`${it.emoji} ${esc(it.title)}`, m.direct ? home : () => openModule(m), it.col || m.col);
     const stage = el('div', 'stage');
     app.appendChild(stage);
     try { const c = it.run(stage, API); if (typeof c === 'function') onLeave(c); }
@@ -342,7 +344,7 @@ const KP = (() => {
     clearScreen();
     chrome('📒 ' + L('Hình dán của bé', 'My stickers'), home);
     const g = el('div', 'stickers');
-    g.innerHTML = MODS.map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
+    g.innerHTML = MODS.filter(m => !m.noStickers).map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
       const has = S.done[m.id + '/' + it.id];
       return `<div class="st ${has ? 'has' : ''}"><span>${has ? it.emoji : '❔'}</span><small>${esc(it.title)}</small></div>`;
     }).join('')}</div></section>`).join('');
@@ -358,14 +360,18 @@ const KP = (() => {
     btn.addEventListener('pointerdown', () => { btn.classList.add('holding'); t = setTimeout(() => { btn.classList.remove('holding'); parent(); }, 900); });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => { clearTimeout(t); btn.classList.remove('holding'); }));
   }
+  const parentHooks = []; // các chủ đề thêm mục riêng vào bảng phụ huynh: fn(container, close)
   function parent() {
     const ov = el('div', 'overlay');
+    ov.style.overflowY = 'auto';
     ov.innerHTML = EN ? `<div class="panel"><button class="x">✕</button><h2>⚙️ Parents</h2>
       <label>Language <select id="pLang"><option value="vi">Tiếng Việt 🇻🇳</option><option value="en" selected>English 🇬🇧</option></select></label>
       <label>Child's name <input id="pName" value="${esc(S.name)}"></label>
       <label>Voice <select id="pVoice"></select></label>
       <label>Speech speed <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Test</button></label>
       <p class="note" id="pNote"></p>
+      <label>Play time per session <select id="pLimit">${[10, 15, 20, 30, 45, 0].map(n => `<option value="${n}" ${S.limit === n ? 'selected' : ''}>${n ? n + ' minutes' : 'No limit'}</option>`).join('')}</select></label>
+      <div id="pHooks"></div>
       <button class="btn sm col-coral" id="pReset">Remove stickers</button>
       <p class="note">Tip: sit together and ask "Why do you think so?" after each lesson. Tap characters and body parts to hear them. On iPad: Settings → Accessibility → Spoken Content → Voices → English → download an "Enhanced" voice (e.g. Ava or Samantha) for a nicer voice.</p></div>`
     : `<div class="panel"><button class="x">✕</button><h2>⚙️ Phụ huynh</h2>
@@ -374,6 +380,8 @@ const KP = (() => {
       <label>Giọng đọc <select id="pVoice"></select></label>
       <label>Tốc độ đọc <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Thử</button></label>
       <p class="note" id="pNote"></p>
+      <label>Thời gian chơi mỗi lần <select id="pLimit">${[10, 15, 20, 30, 45, 0].map(n => `<option value="${n}" ${S.limit === n ? 'selected' : ''}>${n ? n + ' phút' : 'Không giới hạn'}</option>`).join('')}</select></label>
+      <div id="pHooks"></div>
       <button class="btn sm col-coral" id="pReset">Xoá hình dán</button>
       <p class="note">Mẹo: ngồi cùng con, hỏi lại "Vì sao vậy con?" sau mỗi bài. Chạm vào nhân vật / bộ phận để nghe tên. Trên iPad: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng "Linh (Nâng cao)" cho giọng hay hơn.</p></div>`;
     fx.appendChild(ov);
@@ -386,6 +394,8 @@ const KP = (() => {
     $('#pVoice', ov).onchange = e => { if (EN) S.voiceEn = e.target.value; else S.voice = e.target.value; save(); loadVoice(); say(L('Xin chào bé!', 'Hello there!')); };
     $('#pLang', ov).onchange = e => setLang(e.target.value);
     $('#pRate', ov).oninput = e => { S.rate = +e.target.value; save(); };
+    $('#pLimit', ov).onchange = e => { S.limit = +e.target.value; save(); };
+    parentHooks.forEach(h => { try { h($('#pHooks', ov), () => ov.remove()); } catch (err) { console.error(err); } });
     $('#pName', ov).onchange = e => { S.name = e.target.value.trim() || L('Bé', 'Kiddo'); save(); };
     tap($('#pTest', ov), () => say(L('Ngày xửa ngày xưa, có một cây tre trăm đốt.', 'Once upon a time, there was a bamboo tree with one hundred knots.')));
     tap($('#pReset', ov), () => { if (confirm(L('Xoá hết hình dán?', 'Remove all stickers?'))) { S.done = {}; save(); ov.remove(); home(); } });
@@ -393,7 +403,32 @@ const KP = (() => {
   }
 
   const API = { S, save, L, EN, setLang, say, sayQ, stopVoice, sfx, tone, noise, later, every, onLeave, confetti, toast, burst, wiggle, svg, pt, drag, tap, sayables, card, closeCard, story, win, $, $$, el, esc, rnd, pick, shuffle };
-  return Object.assign(API, { module, home, MODS, openModule, openItem });
+  /* ---------------- giới hạn giờ chơi (nghỉ mắt) ---------------- */
+  // Đếm thời gian app đang mở & hiển thị. Nghỉ quá 30 phút thì tính lại từ đầu.
+  let restShown = false;
+  function playTick() {
+    if (document.hidden) return;
+    const now = Date.now();
+    if (!S.play || now - (S.play.last || 0) > 30 * 60e3) S.play = { ms: 0, last: now };
+    S.play.ms += Math.min(now - S.play.last, 20e3); S.play.last = now; save();
+    if (S.limit && S.play.ms > S.limit * 60e3 && !restShown) rest();
+  }
+  function rest() {
+    restShown = true; stopVoice(); closeCard();
+    const ov = el('div', 'overlay rest');
+    ov.innerHTML = `<div class="winbox"><svg viewBox="0 0 300 180" width="300" height="180">${ART.sky('night', 300, 180)}${ART.moon(230, 50, 28)}${ART.person({ x: 150, y: 170, s: 0.7, hair: 'topknot', style: 'nau', top: '#8a5a34', skin: 'tan', mood: 'sleep' })}</svg>
+      <h2>${L('Mắt con cần nghỉ rồi', 'Time to rest your eyes')}</h2><p>${L('Mình đi chơi ngoài đời, mai chơi tiếp nha!', "Let's go play for real now — see you tomorrow!")}</p>
+      <button class="btn sm more">${L('Ba mẹ: giữ để chơi thêm 10 phút', 'Parents: hold for 10 more minutes')}</button></div>`;
+    fx.appendChild(ov);
+    say(L(`${S.name} ơi, mình chơi đủ rồi. Mắt con cần nghỉ ngơi. Con đi chơi với ba mẹ nhé, mai mình chơi tiếp!`, `${S.name}, we played a lot today. Your eyes need a rest. Go play with mum and dad, and we'll play again tomorrow!`));
+    const b = $('.more', ov); let t;
+    b.addEventListener('pointerdown', () => { b.classList.add('holding'); t = setTimeout(() => { S.play.ms = Math.max(0, S.limit * 60e3 - 10 * 60e3); save(); restShown = false; ov.remove(); }, 1500); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => { clearTimeout(t); b.classList.remove('holding'); }));
+  }
+  setInterval(playTick, 15e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (S.play) S.play.last = Math.max(S.play.last, Date.now() - 20e3); playTick(); } });
+
+  return Object.assign(API, { module, home, MODS, openModule, openItem, parentHooks });
 })();
 
 window.addEventListener('load', () => {
