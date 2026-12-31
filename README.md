@@ -10,6 +10,10 @@ Nghe là chính (giọng tiếng Việt của iPad), chữ ngắn, chạm vào n
 | 🪐 Vũ Trụ | Hệ Mặt Trời, Ngày và Đêm, Mặt Trăng, Chòm Sao, Phóng Tên Lửa |
 | 🫀 Cơ Thể Em | Bên trong cơ thể, Trái tim, Hành trình miếng ăn, 5 Giác quan, Đánh răng |
 | 🔬 Nhà Khoa Học | Newton, Galileo, Archimedes, Marie Curie, Edison, Darwin, Einstein, Lương Định Của — mỗi người có chuyện kể + thí nghiệm |
+| 👩‍⚕️ Bé Làm Nghề | Bác sĩ, lính cứu hoả, thợ làm bánh, bác sĩ thú y, phi công, kỹ sư xây cầu, người bán hàng, nông dân |
+| 🎨 Xưởng Sáng Tạo | Vẽ tự do (phòng tranh), tô màu, pha màu, chơi nhạc, xếp khối (vật lý), làm truyện có ghi âm |
+| 🌍 Cổ Tích Thế Giới | Rùa và Thỏ, Ba chú heo con, Jack và cây đậu thần, Cô bé quàng khăn đỏ, Vịt con xấu xí, Sư tử và chuột, Cô bé tóc vàng |
+| 🦋 Thế Giới Quanh Em | Vòng đời, khủng long, đại dương, mây và mưa, nam châm, bóng tối & ánh sáng, cảm xúc |
 | 🎋 Cổ Tích Việt Nam | Cây tre trăm đốt, Thánh Gióng, Sơn Tinh Thủy Tinh, Sự tích dưa hấu, Tấm Cám, Ăn khế trả vàng, Con Rồng cháu Tiên |
 
 - Thiết kế dựa trên nghiên cứu — xem `research/RESEARCH.md` (không điểm/streak trong làng, hỏi đoán trước khi xem, khen hành động, nhiệm vụ ngoài đời, nghỉ mắt sau 20 phút).
