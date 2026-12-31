@@ -66,7 +66,10 @@ const KP = (() => {
     const end = () => { if (fired || tok !== qToken) return; fired = true; o.onend && o.onend(); };
     u.onend = end; u.onerror = end;
     // iPad đôi khi không bắn onend → dự phòng theo độ dài câu
-    if (o.onend) later(() => { if (!speechSynthesis.speaking) end(); }, 1500 + text.length * 90);
+    if (o.onend) {
+      later(() => { if (!speechSynthesis.speaking) end(); }, 1500 + text.length * 90);
+      later(end, 3000 + text.length * 150); // mốc cứng: trình duyệt kẹt "speaking" cũng không làm đứng trò chơi
+    }
     speechSynthesis.speak(u);
   }
   /** sayQ([câu1, câu2], onend) — đọc lần lượt nhiều câu */

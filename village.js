@@ -23,7 +23,7 @@ const VIL = (() => {
   const now = () => new Date(Date.now() + (st.dayOffset || 0) * 864e5);
   const today = () => dkey(now());
   const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
-  const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+  const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; // FNV + trộn bit (ngày liền nhau ra số khác hẳn)
   /** thời tiết của 1 ngày (cố định theo ngày): 'sun' | 'cloud' | 'rain' */
   const weather = (d = today()) => { const r = hash('w' + d); return r < 0.25 ? 'rain' : r < 0.45 ? 'cloud' : 'sun'; };
   const hour = () => new Date().getHours();
@@ -282,7 +282,7 @@ const VIL = (() => {
       <button class="chip basket">🧺 <b>0</b></button>
       <button class="chip wx">${wi}</button>
       <button class="chip mission ${missionDone() ? 'on' : ''}">${missionToday()[2]} ${L('Việc ngoài đời', 'Real job')}</button>`;
-    basketBtn = K.$('.basket', tb); refreshBasket();
+    basketBtn = K.$('.basket', tb); basketBtn.querySelector('b').textContent = Object.values(st.inv).reduce((a, b) => a + b, 0);
     K.tap(basketBtn, () => { K.sfx.tap(); showBasket(); });
     K.tap(K.$('.mission', tb), () => { K.sfx.tap(); showMission(); });
     K.tap(K.$('.wx', tb), () => {
