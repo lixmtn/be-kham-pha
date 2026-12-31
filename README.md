@@ -19,7 +19,7 @@ Nghe là chính (giọng tiếng Việt của iPad), chữ ngắn, chạm vào n
 - Thiết kế dựa trên nghiên cứu — xem `research/RESEARCH.md` (không điểm/streak trong làng, hỏi đoán trước khi xem, khen hành động, nhiệm vụ ngoài đời, nghỉ mắt sau 20 phút).
 - Mỗi bài xong được 1 hình dán trong "📒 Hình dán của bé".
 - **Song ngữ 🇻🇳 / 🇬🇧**: chạm lá cờ ở góc trái trang chủ (hoặc trong ⚙️) để đổi ngôn ngữ — chữ, giọng đọc, lời nhân vật đều đổi. Hình dán giữ nguyên.
-- Phụ huynh: giữ ⚙️ 1 giây để đổi tên bé, giọng đọc, tốc độ đọc.
+- Phụ huynh: giữ ⚙️ 1 giây để đổi tên bé, giọng đọc, tốc độ đọc, giờ chơi, và **bật/tắt chủ đề trên trang chủ** (mặc định chỉ hiện Làng, Vũ Trụ, Cơ Thể Em, Cổ Tích VN, Bé Làm Nghề cho đỡ rối).
 
 ## Cấu trúc
 - `art.js` — thư viện hình SVG (người, con vật, cảnh vật) dùng chung

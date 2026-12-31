@@ -16,7 +16,7 @@ const KP = (() => {
 
   /* ---------------- state ---------------- */
   const KEY = 'be-kham-pha-v1';
-  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '', voiceEn: '', lang: 'vi', limit: 20, play: { ms: 0, last: 0 } };
+  const DEFAULT = { name: 'Pony', done: {}, rate: 1, voice: '', voiceEn: '', lang: 'vi', limit: 20, play: { ms: 0, last: 0 }, hidden: ['sci', 'studio', 'world', 'nature'] };
   let S;
   try { S = Object.assign(structuredClone(DEFAULT), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = structuredClone(DEFAULT); }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -304,15 +304,17 @@ const KP = (() => {
     holdGear($('.gear', top));
     return top;
   }
+  const visibleMods = () => MODS.filter(m => !(S.hidden || []).includes(m.id));
   const doneCount = m => m.items.filter(it => S.done[m.id + '/' + it.id]).length;
   function home() {
     clearScreen(); closeCard(); cur = null;
     document.body.dataset.mod = '';
     chrome(L(`Bé Khám Phá <span class="sub">của ${esc(S.name)}</span>`, `Little Explorer <span class="sub">· ${esc(S.name)}</span>`));
-    const SM = MODS.filter(m => !m.noStickers);
+    const VIS = visibleMods(), SM = VIS.filter(m => !m.noStickers);
     const total = SM.reduce((a, m) => a + m.items.length, 0), got = SM.reduce((a, m) => a + doneCount(m), 0);
-    const g = el('div', 'home' + (MODS.some(m => m.hero) ? ' has-hero' : ''));
-    g.innerHTML = MODS.map((m, k) => `<button class="mod col-${m.col} ${m.hero ? 'hero' : ''}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
+    const hero = VIS.some(m => m.hero), many = VIS.filter(m => !m.hero).length > 4;
+    const g = el('div', 'home' + (hero ? ' has-hero' : '') + (many ? ' many' : ''));
+    g.innerHTML = VIS.map(m => [m, MODS.indexOf(m)]).map(([m, k]) => `<button class="mod col-${m.col} ${m.hero ? 'hero' : ''}" data-k="${k}"><div class="mod-art">${m.cover ? `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">${m.cover}</svg>` : `<span>${m.emoji}</span>`}</div>
       <div class="mod-name">${m.emoji} ${esc(m.title)}</div><div class="mod-desc">${esc(m.desc || '')}</div>${m.noStickers ? (m.badge ? `<div class="mod-prog">${m.badge()}</div>` : '') : `<div class="mod-prog">⭐ ${doneCount(m)}/${m.items.length}</div>`}</button>`).join('')
       + `<button class="book" data-k="book"><span>📒</span> ${L('Hình dán của bé', 'My stickers')} <b>${got}/${total}</b></button>`;
     app.appendChild(g);
@@ -347,7 +349,7 @@ const KP = (() => {
     clearScreen();
     chrome('📒 ' + L('Hình dán của bé', 'My stickers'), home);
     const g = el('div', 'stickers');
-    g.innerHTML = MODS.filter(m => !m.noStickers).map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
+    g.innerHTML = visibleMods().filter(m => !m.noStickers).map(m => `<section class="col-${m.col}"><h3>${m.emoji} ${esc(m.title)}</h3><div class="srow">${m.items.map(it => {
       const has = S.done[m.id + '/' + it.id];
       return `<div class="st ${has ? 'has' : ''}"><span>${has ? it.emoji : '❔'}</span><small>${esc(it.title)}</small></div>`;
     }).join('')}</div></section>`).join('');
@@ -373,6 +375,7 @@ const KP = (() => {
       <label>Voice <select id="pVoice"></select></label>
       <label>Speech speed <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Test</button></label>
       <p class="note" id="pNote"></p>
+      <div class="pmods"><b>Topics on the home screen</b><div class="pm-row"></div></div>
       <label>Play time per session <select id="pLimit">${[10, 15, 20, 30, 45, 0].map(n => `<option value="${n}" ${S.limit === n ? 'selected' : ''}>${n ? n + ' minutes' : 'No limit'}</option>`).join('')}</select></label>
       <div id="pHooks"></div>
       <button class="btn sm col-coral" id="pReset">Remove stickers</button>
@@ -383,6 +386,7 @@ const KP = (() => {
       <label>Giọng đọc <select id="pVoice"></select></label>
       <label>Tốc độ đọc <input id="pRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"> <button class="btn sm" id="pTest">🔊 Thử</button></label>
       <p class="note" id="pNote"></p>
+      <div class="pmods"><b>Chủ đề hiện trên trang chủ</b><div class="pm-row"></div><small>Mở dần từng chủ đề khi con chơi quen để màn hình đỡ rối.</small></div>
       <label>Thời gian chơi mỗi lần <select id="pLimit">${[10, 15, 20, 30, 45, 0].map(n => `<option value="${n}" ${S.limit === n ? 'selected' : ''}>${n ? n + ' phút' : 'Không giới hạn'}</option>`).join('')}</select></label>
       <div id="pHooks"></div>
       <button class="btn sm col-coral" id="pReset">Xoá hình dán</button>
@@ -398,11 +402,24 @@ const KP = (() => {
     $('#pLang', ov).onchange = e => setLang(e.target.value);
     $('#pRate', ov).oninput = e => { S.rate = +e.target.value; save(); };
     $('#pLimit', ov).onchange = e => { S.limit = +e.target.value; save(); };
+    const pmRow = $('.pm-row', ov);
+    const drawMods = () => {
+      pmRow.innerHTML = MODS.map(m => `<button class="chip pm ${(S.hidden || []).includes(m.id) ? '' : 'on'}" data-id="${m.id}">${(S.hidden || []).includes(m.id) ? '◻️' : '✅'} ${m.emoji} ${esc(m.title)}</button>`).join('');
+      $$('.pm', pmRow).forEach(b => tap(b, () => {
+        const id = b.dataset.id, h = new Set(S.hidden || []);
+        if (h.has(id)) h.delete(id); else if (visibleMods().length > 1) h.add(id);
+        S.hidden = [...h]; save(); drawMods();
+      }));
+    };
+    drawMods();
     parentHooks.forEach(h => { try { h($('#pHooks', ov), () => ov.remove()); } catch (err) { console.error(err); } });
     $('#pName', ov).onchange = e => { S.name = e.target.value.trim() || L('Bé', 'Kiddo'); save(); };
     tap($('#pTest', ov), () => say(L('Ngày xửa ngày xưa, có một cây tre trăm đốt.', 'Once upon a time, there was a bamboo tree with one hundred knots.')));
     tap($('#pReset', ov), () => { if (confirm(L('Xoá hết hình dán?', 'Remove all stickers?'))) { S.done = {}; save(); ov.remove(); home(); } });
     tap($('.x', ov), () => { ov.remove(); if (!cur) home(); });
+    let downOnBg = false; // chỉ đóng khi chạm XUỐNG và nhấc lên đều ở nền (cú buông tay sau khi giữ ⚙️ không tính)
+    ov.addEventListener('pointerdown', e => { downOnBg = e.target === ov; });
+    ov.addEventListener('pointerup', e => { if (downOnBg && e.target === ov) { ov.remove(); if (!cur) home(); } downOnBg = false; });
   }
 
   const API = { S, save, L, EN, setLang, say, sayQ, stopVoice, sfx, tone, noise, later, every, onLeave, confetti, toast, burst, wiggle, svg, pt, drag, tap, sayables, card, closeCard, story, win, $, $$, el, esc, rnd, pick, shuffle };
